@@ -53,6 +53,14 @@ All colors MUST be HSL.
     --sidebar-border: 220 13% 91%;
 
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Brand & motion tokens */
+    --brand: 262 83% 58%; /* purple */
+    --brand-2: 198 93% 60%; /* cyan */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand)), hsl(var(--brand-2)));
+    --shadow-elevated: 0 10px 24px -8px hsl(var(--foreground) / 0.08);
+    --shadow-glow: 0 12px 32px -6px hsl(var(--brand) / 0.35);
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
@@ -91,6 +99,14 @@ All colors MUST be HSL.
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Brand & motion tokens (dark) */
+    --brand: 262 83% 70%;
+    --brand-2: 198 93% 68%;
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand)), hsl(var(--brand-2)));
+    --shadow-elevated: 0 10px 24px -8px hsl(var(--foreground) / 0.2);
+    --shadow-glow: 0 12px 32px -6px hsl(var(--brand) / 0.5);
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 
@@ -98,8 +114,32 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .btn-hero {
+    background-image: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-glow);
+    transition: var(--transition-smooth);
+  }
+  .btn-hero:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+  .btn-subtle {
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    border: 1px solid hsl(var(--border));
+    transition: var(--transition-smooth);
+  }
+  .gradient-hero {
+    background: radial-gradient(1200px 600px at 20% -10%, hsl(var(--brand) / 0.35), transparent 60%),
+      radial-gradient(1000px 500px at 80% 0%, hsl(var(--brand-2) / 0.35), transparent 60%),
+      hsl(var(--background));
   }
 }

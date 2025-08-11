@@ -5,6 +5,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import Lessons from "./pages/Lessons";
+import Lesson from "./pages/Lesson";
+import Leaderboard from "./pages/Leaderboard";
+import Auth from "./pages/Auth";
+import { Navbar } from "./components/Navbar";
 
 const queryClient = new QueryClient();
 
@@ -14,8 +19,13 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Navbar />
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/lessons" element={<Lessons />} />
+          <Route path="/lesson/:id" element={<Lesson />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
+          <Route path="/auth" element={<Auth />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
