@@ -69,8 +69,8 @@ const Index = () => {
             <Button asChild variant="hero" size="lg" className="text-lg px-8 py-6">
               <Link to="/lessons">🚀 Begin Your Quest</Link>
             </Button>
-            <Button asChild variant="subtle" size="lg" className="text-lg px-8 py-6">
-              <Link to="/leaderboard">🏆 Hall of Champions</Link>
+            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6">
+              <Link to="/quests">⚔️ Epic Quests</Link>
             </Button>
           </div>
 
@@ -171,6 +171,9 @@ const Index = () => {
             <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6">
               <Link to="/lessons">🔍 Explore All Quests</Link>
             </Button>
+            <Button asChild variant="subtle" size="lg" className="text-lg px-8 py-6 ml-4">
+              <Link to="/quests">⚔️ Epic Challenges</Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -188,8 +191,8 @@ const Index = () => {
             <Button asChild variant="hero" size="lg" className="text-lg px-10 py-6">
               <Link to="/lessons">⚔️ Start Your Quest Now</Link>
             </Button>
-            <Button asChild variant="ghost" size="lg" className="text-lg px-10 py-6">
-              <Link to="/auth">📜 Join the Guild</Link>
+            <Button asChild variant="outline" size="lg" className="text-lg px-10 py-6">
+              <Link to="/quests">🏆 Epic Challenges</Link>
             </Button>
           </div>
           

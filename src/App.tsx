@@ -7,6 +7,8 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Lessons from "./pages/Lessons";
 import Lesson from "./pages/Lesson";
+import Quests from "./pages/Quests";
+import Quest from "./pages/Quest";
 import Leaderboard from "./pages/Leaderboard";
 import Auth from "./pages/Auth";
 import { Navbar } from "./components/Navbar";
@@ -24,6 +26,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/lessons" element={<Lessons />} />
           <Route path="/lesson/:id" element={<Lesson />} />
+          <Route path="/quests" element={<Quests />} />
+          <Route path="/quest/:id" element={<Quest />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/auth" element={<Auth />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

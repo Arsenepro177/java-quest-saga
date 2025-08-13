@@ -24,6 +24,7 @@ export const Navbar = () => {
         </Link>
         <div className="flex items-center gap-3">
           <NavLink to="/lessons" className={({isActive})=> isActive ? "underline" : ""}>Lessons</NavLink>
+          <NavLink to="/quests" className={({isActive})=> isActive ? "underline" : ""}>Quests</NavLink>
           <NavLink to="/leaderboard" className={({isActive})=> isActive ? "underline" : ""}>Leaderboard</NavLink>
           {!user ? (
             <NavLink to="/auth" className={({isActive})=> isActive ? "underline" : ""}>Login</NavLink>
