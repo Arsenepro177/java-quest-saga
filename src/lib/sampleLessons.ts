@@ -15,17 +15,18 @@ export const sampleLessons: Lesson[] = [
     id: "L1",
     title: "Guild Initiation: The Greeting Rune",
     story_text:
-      "You enter the Code Guild. The gatekeeper rune awakens only when greeted correctly.",
+      "🏛️ Welcome, brave adventurer! You stand before the ancient Code Guild, its mystical doors sealed by an enchanted greeting rune. Legend says only those who can craft the perfect welcome message may enter and begin their Java quest. The gatekeeper awaits your first incantation...",
     starter_code:
-      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    String name = sc.nextLine();\n    // TODO: Print: Welcome, <name>!\n  }\n}",
+      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    String name = sc.nextLine();\n    // TODO: Cast the greeting spell: Welcome, <name>!\n  }\n}",
     tests: [
       { stdin: "Nova\n", expected: "Welcome, Nova!\n" },
       { stdin: "Ada\n", expected: "Welcome, Ada!\n" },
       { stdin: "JVM Knight\n", expected: "Welcome, JVM Knight!\n" },
     ],
     hints: [
-      "Use System.out.println and string concatenation: \"Welcome, \" + name + \"!\"",
-      "Ensure you read a full line (nextLine), not a token (next).",
+      "🪄 Use System.out.println and string concatenation: \"Welcome, \" + name + \"!\"",
+      "🎯 Ensure you read a full line (nextLine), not a token (next).",
+      "✨ The greeting rune requires exact formatting - check your spacing and punctuation!",
     ],
     xp_reward: 50,
   },
@@ -33,32 +34,101 @@ export const sampleLessons: Lesson[] = [
     id: "L2",
     title: "The Evenstone Trial",
     story_text:
-      "The Evenstone glows when offered an even number, else it dims.",
+      "⚡ Deep in the Crystal Caverns lies the legendary Evenstone, a mystical gem that pulses with blue light when presented with even numbers, but dims to darkness when faced with odd ones. As the cavern's guardian, you must determine the stone's reaction to help fellow adventurers navigate safely.",
     starter_code:
-      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    // TODO: Print \"even\" or \"odd\"\n  }\n}",
+      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    // TODO: Reveal if the number awakens the stone: \"even\" or \"odd\"\n  }\n}",
     tests: [
       { stdin: "2\n", expected: "even\n" },
       { stdin: "7\n", expected: "odd\n" },
       { stdin: "0\n", expected: "even\n" },
     ],
-    hints: ["Use the modulus operator: n % 2 == 0", "Output must be lowercase exactly"],
+    hints: [
+      "🔮 Use the modulus operator: n % 2 == 0",
+      "📝 The stone responds only to lowercase exactly: 'even' or 'odd'",
+      "🧙‍♂️ Remember: zero is considered even in the magical realm!",
+    ],
     xp_reward: 50,
   },
   {
     id: "L3",
     title: "The River Toll",
-    story_text: "To cross the river, pay the sum of 1..n coins.",
+    story_text: 
+      "🌊 You approach the ancient Bridge of Algorithms, where the River Keeper demands a toll calculated in an ancient way. To cross these mystical waters, you must pay exactly the sum of all numbers from 1 to n gold coins. The bridge spirits will only lower the drawbridge if your calculation is precise.",
     starter_code:
-      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    // TODO: Compute sum of 1..n and print it\n  }\n}",
+      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    // TODO: Calculate the ancient toll: sum of 1 to n\n  }\n}",
     tests: [
       { stdin: "1\n", expected: "1\n" },
       { stdin: "3\n", expected: "6\n" },
       { stdin: "10\n", expected: "55\n" },
     ],
     hints: [
-      "Use a loop OR the formula n*(n+1)/2",
-      "Be careful with integer types; int is fine for the given tests",
+      "🔄 Use a loop to add each number from 1 to n",
+      "⚡ Or discover the ancient formula: n*(n+1)/2",
+      "💰 The River Keeper accepts only integer coins - int type works perfectly",
+      "🎲 Test your logic: 1+2+3 = 6, so input 3 should give output 6",
     ],
     xp_reward: 75,
+  },
+  {
+    id: "L4",
+    title: "The Dragon's Number Hoard",
+    story_text:
+      "🐉 In the depths of Mount Codius sleeps an ancient dragon who hoards not gold, but numbers! She awakens only when presented with the largest number from a collection. As a brave number-hunter, you must find the maximum value from her treasure pile to claim your reward.",
+    starter_code:
+      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int count = sc.nextInt();\n    // TODO: Find the largest number among 'count' inputs\n  }\n}",
+    tests: [
+      { stdin: "3\n5\n2\n8\n", expected: "8\n" },
+      { stdin: "4\n-1\n-5\n-2\n-10\n", expected: "-1\n" },
+      { stdin: "1\n42\n", expected: "42\n" },
+    ],
+    hints: [
+      "🔍 Read the count first, then use a loop to read that many numbers",
+      "🏆 Keep track of the maximum as you read each number",
+      "🎯 Initialize your max with the first number you read",
+      "⚠️ Remember: the dragon's hoard might contain negative numbers too!",
+    ],
+    xp_reward: 100,
+  },
+  {
+    id: "L5",
+    title: "The Palindrome Oracle",
+    story_text:
+      "🔮 High atop the Tower of Mirrors stands the Palindrome Oracle, an ancient seer who speaks only in words that read the same forwards and backwards. She challenges you to determine if a given word possesses this mystical property. Only true palindromes can unlock her prophetic wisdom.",
+    starter_code:
+      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    String word = sc.nextLine().toLowerCase();\n    // TODO: Determine if the word is a palindrome\n  }\n}",
+    tests: [
+      { stdin: "racecar\n", expected: "true\n" },
+      { stdin: "hello\n", expected: "false\n" },
+      { stdin: "A\n", expected: "true\n" },
+      { stdin: "Madam\n", expected: "true\n" },
+    ],
+    hints: [
+      "🪞 Compare characters from both ends moving inward",
+      "🔄 You could reverse the string and compare, or use two pointers",
+      "📝 The input is already converted to lowercase for easier comparison",
+      "🎯 A single character is always a palindrome",
+    ],
+    xp_reward: 125,
+  },
+  {
+    id: "L6",
+    title: "The Fibonacci Garden",
+    story_text:
+      "🌻 In the enchanted Fibonacci Garden, mystical flowers bloom in a pattern discovered by ancient mathematicians. Each flower represents a number that is the sum of the two preceding ones. The Garden Keeper asks you to find the nth flower in this magical sequence to help tend the eternal garden.",
+    starter_code:
+      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    // TODO: Find the nth Fibonacci number (starting: 0, 1, 1, 2, 3, 5...)\n  }\n}",
+    tests: [
+      { stdin: "0\n", expected: "0\n" },
+      { stdin: "1\n", expected: "1\n" },
+      { stdin: "5\n", expected: "5\n" },
+      { stdin: "7\n", expected: "13\n" },
+    ],
+    hints: [
+      "🌱 The sequence starts: F(0)=0, F(1)=1, F(2)=1, F(3)=2, F(4)=3, F(5)=5...",
+      "🔄 Use iteration with two variables to track the previous two numbers",
+      "⚡ Avoid recursion for large numbers - it's too slow for the garden spirits!",
+      "🎯 Handle the base cases n=0 and n=1 separately",
+    ],
+    xp_reward: 150,
   },
 ];
