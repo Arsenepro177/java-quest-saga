@@ -12,6 +12,8 @@ const fakeEvaluateQuest = (questId: string, code: string) => {
   // Enhanced heuristic grading for quests
   const quest = sampleQuests.find((x) => x.id === questId)!;
   const rules: Record<string, (code: string) => boolean> = {
+    BOSS1: (c) => c.includes("positive") && c.includes("Sum:") && c.includes("Vowels:"),
+    BOSS2: (c) => c.includes("Sorted:") && c.includes("Second largest:") && c.includes("Factorial:"),
     Q1: (c) => c.includes("for") && c.includes("Welcome to the guild") && c.includes("adventurer #"),
     Q2: (c) => c.includes("% 2") && c.includes("Blue crystals") && c.includes("Red crystals"),
     Q3: (c) => c.includes("Bridge") && c.includes("gold") && c.includes("Total journey cost"),
@@ -75,12 +77,12 @@ const Quest = () => {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="border-2 border-primary/20">
+        <Card className={`border-2 ${quest.difficulty === 'boss' ? 'border-red-500 bg-red-950/10' : 'border-primary/20'}`}>
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle className="text-xl">{quest.title}</CardTitle>
+              <CardTitle className={`text-xl ${quest.difficulty === 'boss' ? 'text-red-400' : ''}`}>{quest.title}</CardTitle>
               <div className="flex items-center gap-2">
-                <Badge className={`${getDifficultyColor(quest.difficulty)} text-white`}>
+                <Badge className={`${getDifficultyColor(quest.difficulty)} text-white ${quest.difficulty === 'boss' ? 'animate-pulse' : ''}`}>
                   {getDifficultyIcon(quest.difficulty)}
                   <span className="ml-1 capitalize">{quest.difficulty}</span>
                 </Badge>

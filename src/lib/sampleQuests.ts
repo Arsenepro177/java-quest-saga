@@ -14,6 +14,48 @@ export type Quest = {
 };
 
 export const sampleQuests: Quest[] = [
+  // Boss Battle after L2
+  {
+    id: "BOSS1",
+    title: "👹 The Syntax Demon Boss Battle",
+    story_text: "🔥 A fearsome Syntax Demon has emerged from the depths of the Code Realm! This ancient evil feeds on programming errors and grows stronger with each bug. Having mastered basic input/output and conditionals, you must now face your first true test. The demon challenges you to prove your worth by solving multiple programming trials in sequence. Only those who can demonstrate mastery over variables, loops, and conditionals can hope to defeat this beast!",
+    starter_code: `import java.util.*;
+public class Main {
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    // BOSS CHALLENGE: Complete all three trials to defeat the Syntax Demon!
+    
+    // Trial 1: Read a number and output if it's positive, negative, or zero
+    // Format: "positive", "negative", or "zero"
+    
+    // Trial 2: Read 5 numbers and find their sum
+    // Format: "Sum: <result>"
+    
+    // Trial 3: Read a word and count vowels (a,e,i,o,u)
+    // Format: "Vowels: <count>"
+  }
+}`,
+    tests: [
+      { 
+        stdin: "5\n1\n2\n3\n4\n5\nhello\n", 
+        expected: "positive\nSum: 15\nVowels: 2\n" 
+      },
+      { 
+        stdin: "-3\n10\n-2\n0\n8\n7\ncode\n", 
+        expected: "negative\nSum: 23\nVowels: 2\n" 
+      },
+    ],
+    hints: [
+      "⚔️ Complete all three trials in sequence",
+      "🔥 Trial 1: Check if number > 0, < 0, or == 0",
+      "💪 Trial 2: Use a loop to sum 5 numbers",
+      "🎯 Trial 3: Count vowels with charAt() and conditions",
+    ],
+    xp_reward: 300,
+    unlocked_after_lesson: "L2",
+    difficulty: 'boss',
+    concepts_used: ['Input/Output', 'Conditionals', 'Loops', 'String operations']
+  },
   {
     id: "Q1",
     title: "⚔️ The Gatekeeper's Challenge",
@@ -211,5 +253,42 @@ public class Main {
     unlocked_after_lesson: "L6",
     difficulty: 'boss',
     concepts_used: ['Fibonacci sequence', 'Range calculations', 'Array storage', 'Multiple queries']
+  },
+  // Boss Battle after L4
+  {
+    id: "BOSS2",
+    title: "🐲 The Algorithm Dragon Final Battle", 
+    story_text: "🌋 The legendary Algorithm Dragon has awakened from its thousand-year slumber! This ancient beast guards the secrets of advanced programming and will only yield to those who can demonstrate complete mastery over loops, arrays, and mathematical operations. The dragon presents three ultimate challenges that combine everything you've learned. Defeat this mighty foe to earn the title of Code Warrior and unlock the deepest programming mysteries!",
+    starter_code: `import java.util.*;
+public class Main {
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    // DRAGON BATTLE: Complete all three ultimate trials!
+    
+    // Trial 1: Array sorting - Read N numbers and output them sorted
+    // Format: "Sorted: <num1> <num2> <num3>..."
+    
+    // Trial 2: Find the second largest number in an array
+    // Format: "Second largest: <number>"
+    
+    // Trial 3: Calculate factorial of a number using loops
+    // Format: "Factorial: <result>"
+  }
+}`,
+    tests: [
+      { 
+        stdin: "4\n3\n1\n4\n2\n5\n", 
+        expected: "Sorted: 1 2 3 4\nSecond largest: 3\nFactorial: 120\n" 
+      },
+    ],
+    hints: [
+      "🐲 Use Arrays.sort() for trial 1",
+      "🔥 For trial 2: find max, then find largest number less than max", 
+      "⚡ Trial 3: factorial = 1*2*3*...*n using a loop",
+    ],
+    xp_reward: 500,
+    unlocked_after_lesson: "L4", 
+    difficulty: 'boss',
+    concepts_used: ['Arrays', 'Sorting', 'Loops', 'Mathematical operations', 'Multiple algorithms']
   },
 ];
