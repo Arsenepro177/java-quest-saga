@@ -39,63 +39,133 @@ const Lesson = () => {
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-6 py-10">
+    <div className="min-h-screen game-background">
       <SEO title={`${lesson.title} – Java Quest`} description={lesson.story_text.slice(0, 150)} />
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>{lesson.title}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <article className="prose prose-stone max-w-none dark:prose-invert">
-              <p>{lesson.story_text}</p>
-            </article>
-            <div className="mt-4 text-sm text-muted-foreground">Reward: {lesson.xp_reward} XP</div>
-            <div className="mt-6 flex gap-3">
-              <Button onClick={() => setCode(lesson.starter_code)} variant="subtle">Reset</Button>
-              <Button
-                variant="hero"
-                onClick={() => setResult(fakeEvaluate(lesson.id, code))}
-              >
-                Run Tests
+      
+      <div className="container mx-auto px-6 py-8">
+        {/* Header */}
+        <div className="mb-8">
+          <div className="flex items-center gap-4 mb-4">
+            <Link to="/lessons" className="text-muted-foreground hover:text-primary-foreground transition-colors">
+              ← Back to Courses
+            </Link>
+          </div>
+          <h1 className="text-4xl font-bold text-primary-foreground mb-2">{lesson.title}</h1>
+          <div className="text-muted-foreground">Lesson 2 Overview • 2/15</div>
+        </div>
+
+        <div className="grid gap-8 lg:grid-cols-2">
+          {/* Left Panel - Content */}
+          <div className="space-y-6">
+            <div className="game-card rounded-lg p-6">
+              <h2 className="text-2xl font-bold text-primary-foreground mb-4">Starting with the absolute basics:</h2>
+              
+              <div className="prose prose-invert max-w-none">
+                <p className="text-gray-300 leading-relaxed mb-6">
+                  {lesson.story_text}
+                </p>
+              </div>
+
+              <div className="mb-6 p-4 game-surface rounded-lg">
+                <h3 className="text-lg font-semibold text-primary-foreground mb-2">Version Pragma</h3>
+                <p className="text-gray-300 text-sm">
+                  All Java source code should start with proper imports and class declarations.
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center gap-2 text-yellow-400">
+                  <span className="text-sm">Reward:</span>
+                  <span className="font-semibold">{lesson.xp_reward} XP</span>
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  Progress: {result?.tests_passed || 0}/{lesson.tests.length} tests passed
+                </div>
+              </div>
+
+              <div className="flex gap-3 mb-6">
+                <Button onClick={() => setCode(lesson.starter_code)} variant="subtle">
+                  Reset Code
+                </Button>
+                <Button
+                  variant="game"
+                  onClick={() => setResult(fakeEvaluate(lesson.id, code))}
+                  className="flex-1"
+                >
+                  ✓ Check Answer
+                </Button>
+              </div>
+
+              {result && (
+                <div className="game-surface rounded-lg p-4">
+                  <div className="mb-3">
+                    <div className={`font-bold text-lg ${result.status === 'passed' ? 'text-green-400' : 'text-red-400'}`}>
+                      {result.status === 'passed' ? '✅ PASSED' : '❌ FAILED'}
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      {result.tests_passed}/{result.tests_total} tests passed
+                    </div>
+                  </div>
+                  
+                  {result.hint && (
+                    <div className="mb-3 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded text-yellow-300 text-sm">
+                      💡 Hint: {result.hint}
+                    </div>
+                  )}
+                  
+                  {result.awarded_xp > 0 && (
+                    <div className="flex items-center gap-2 text-yellow-400 font-semibold">
+                      <span>🎉 +{result.awarded_xp} XP Earned!</span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right Panel - Editor */}
+          <div className="space-y-6">
+            <div className="game-card rounded-lg overflow-hidden">
+              <div className="p-4 border-b border-gray-700">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                  <span className="ml-2 text-sm text-muted-foreground">Main.java</span>
+                </div>
+              </div>
+              
+              <div className="relative">
+                <Editor
+                  height="500px"
+                  defaultLanguage="java"
+                  value={code}
+                  onChange={(v) => setCode(v || "")}
+                  theme="vs-dark"
+                  options={{ 
+                    fontSize: 14, 
+                    minimap: { enabled: false },
+                    scrollBeyondLastLine: false,
+                    wordWrap: "on",
+                    lineNumbers: "on",
+                    glyphMargin: false,
+                    folding: false,
+                    lineDecorationsWidth: 0,
+                    lineNumbersMinChars: 3
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="text-center">
+              <Button variant="outline" className="w-full" asChild>
+                <Link to="/lessons">Continue to Next Lesson →</Link>
               </Button>
             </div>
-            {result && (
-              <div className="mt-6 rounded-md border p-4">
-                <div className="mb-1 font-medium">Verdict: {result.status.toUpperCase()}</div>
-                <div className="text-sm text-muted-foreground">
-                  {result.tests_passed}/{result.tests_total} tests passed
-                </div>
-                {result.hint && (
-                  <div className="mt-2 text-sm">Hint: {result.hint}</div>
-                )}
-                {result.awarded_xp ? (
-                  <div className="mt-2 text-sm">+{result.awarded_xp} XP</div>
-                ) : null}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        <Card className="overflow-hidden">
-          <CardHeader>
-            <CardTitle>Editor</CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            <Editor
-              height="500px"
-              defaultLanguage="java"
-              value={code}
-              onChange={(v) => setCode(v || "")}
-              options={{ fontSize: 14, minimap: { enabled: false } }}
-            />
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
-      <div className="mt-6 text-sm">
-        <Link to="/lessons" className="underline">Back to lessons</Link>
-      </div>
-    </main>
+    </div>
   );
 };
 

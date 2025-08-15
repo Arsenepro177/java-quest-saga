@@ -20,6 +20,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         hero: "btn-hero",
         subtle: "btn-subtle",
+        game: "btn-game",
       },
       size: {
         default: "h-10 px-4 py-2",
