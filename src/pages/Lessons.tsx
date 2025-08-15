@@ -3,6 +3,8 @@ import { sampleQuests } from "@/lib/sampleQuests";
 import { SEO } from "@/components/SEO";
 import { GameLayout } from "@/components/GameLayout";
 import { GameCard } from "@/components/GameCard";
+import { CharacterCollection } from "@/components/CharacterCollection";
+import { BattleArena } from "@/components/BattleArena";
 import { Link } from "react-router-dom";
 import { Trophy, Code, Target } from "lucide-react";
 
@@ -89,6 +91,20 @@ const Lessons = () => {
             </div>
           );
         })}
+      </div>
+
+      {/* Character Collection Section */}
+      <div className="mt-16">
+        <CharacterCollection />
+      </div>
+
+      {/* Battle Arena Demo */}
+      <div className="mt-16">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-primary-foreground mb-2">Battle Arena</h2>
+          <p className="text-muted-foreground">Experience epic coding battles in our interactive arena</p>
+        </div>
+        <BattleArena />
       </div>
     </GameLayout>
   );
