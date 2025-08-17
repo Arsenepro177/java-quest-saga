@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Editor from "@monaco-editor/react";
-import { sampleLessons } from "@/lib/sampleLessons";
+import { expandedLessons } from "@/lib/expandedLessons";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SEO } from "@/components/SEO";
@@ -43,14 +43,14 @@ const fakeEvaluate = (lessonId: string, code: string) => {
 
 const Lesson = () => {
   const { id } = useParams();
-  const lesson = useMemo(() => sampleLessons.find((l) => l.id === id), [id]);
+  const lesson = useMemo(() => expandedLessons.find((l) => l.id === id), [id]);
   const [code, setCode] = useState(lesson?.starter_code || "");
   const [result, setResult] = useState<ReturnType<typeof fakeEvaluate> | null>(null);
   const [output, setOutput] = useState<string>("");
   
-  const currentLessonIndex = sampleLessons.findIndex(l => l.id === id);
-  const nextLesson = currentLessonIndex < sampleLessons.length - 1 ? sampleLessons[currentLessonIndex + 1] : null;
-  const prevLesson = currentLessonIndex > 0 ? sampleLessons[currentLessonIndex - 1] : null;
+  const currentLessonIndex = expandedLessons.findIndex(l => l.id === id);
+  const nextLesson = currentLessonIndex < expandedLessons.length - 1 ? expandedLessons[currentLessonIndex + 1] : null;
+  const prevLesson = currentLessonIndex > 0 ? expandedLessons[currentLessonIndex - 1] : null;
 
   if (!lesson) {
     return (
@@ -73,7 +73,18 @@ const Lesson = () => {
             </Link>
           </div>
           <h1 className="text-4xl font-bold text-primary-foreground mb-2">{lesson.title}</h1>
-          <div className="text-muted-foreground">Lesson {currentLessonIndex + 1} • {currentLessonIndex + 1}/7 Beginner Course</div>
+          <div className="flex items-center gap-4 text-muted-foreground">
+            <span>Lesson {currentLessonIndex + 1} • {currentLessonIndex + 1}/{expandedLessons.length}</span>
+            <span className={`px-2 py-1 rounded text-xs ${
+              lesson.difficulty === 'beginner' ? 'bg-green-500/20 text-green-400' :
+              lesson.difficulty === 'intermediate' ? 'bg-yellow-500/20 text-yellow-400' :
+              lesson.difficulty === 'advanced' ? 'bg-orange-500/20 text-orange-400' :
+              'bg-red-500/20 text-red-400'
+            }`}>
+              {lesson.difficulty.charAt(0).toUpperCase() + lesson.difficulty.slice(1)}
+            </span>
+            <span>~{lesson.estimated_time} min</span>
+          </div>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">

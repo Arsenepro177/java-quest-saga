@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { sampleQuests } from "@/lib/sampleQuests";
-import { sampleLessons } from "@/lib/sampleLessons";
+import { expandedLessons } from "@/lib/expandedLessons";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -38,7 +38,7 @@ const Quests = () => {
   };
 
   const getRequiredLesson = (lessonId: string) => {
-    return sampleLessons.find(l => l.id === lessonId);
+    return expandedLessons.find(l => l.id === lessonId);
   };
 
   return (

@@ -26,6 +26,7 @@ export const Navbar = () => {
           <NavLink to="/lessons" className={({isActive})=> isActive ? "underline" : ""}>Lessons</NavLink>
           <NavLink to="/quests" className={({isActive})=> isActive ? "underline" : ""}>Quests</NavLink>
           <NavLink to="/leaderboard" className={({isActive})=> isActive ? "underline" : ""}>Leaderboard</NavLink>
+          {user && <NavLink to="/profile" className={({isActive})=> isActive ? "underline" : ""}>Profile</NavLink>}
           {!user ? (
             <NavLink to="/auth" className={({isActive})=> isActive ? "underline" : ""}>Login</NavLink>
           ) : (

@@ -1,4 +1,4 @@
-import { sampleLessons } from "@/lib/sampleLessons";
+import { expandedLessons } from "@/lib/expandedLessons";
 import { sampleQuests } from "@/lib/sampleQuests";
 import { SEO } from "@/components/SEO";
 import { GameLayout } from "@/components/GameLayout";
@@ -23,12 +23,12 @@ const Lessons = () => {
       <div className="mb-12 text-center">
         <h1 className="mb-4 text-5xl font-bold text-primary-foreground">Course Content</h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          6 lessons - Master Java programming through epic coding adventures
+          15 comprehensive lessons - Master Java programming from basics to advanced algorithms
         </p>
       </div>
 
       <div className="max-w-4xl mx-auto space-y-8">
-        {sampleLessons.map((lesson, index) => {
+        {expandedLessons.map((lesson, index) => {
           const isCompleted = completedLessons.has(lesson.id);
           const bossQuest = getBossQuest(lesson.id);
           const progressPercent = isCompleted ? 100 : 0;
@@ -41,19 +41,27 @@ const Lessons = () => {
                 description={lesson.story_text}
                 progress={progressPercent}
                 xpReward={lesson.xp_reward}
-                timeEstimate="~15 min"
-                difficulty="easy"
+                timeEstimate={`~${lesson.estimated_time} min`}
+                difficulty={lesson.difficulty}
                 isCompleted={isCompleted}
                 onStart={() => window.location.href = `/lesson/${lesson.id}`}
               >
                 <div className="flex flex-wrap gap-2">
                   <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs bg-blue-500/20 text-blue-400">
                     <Code className="h-3 w-3" />
-                    Java Basics
+                    {lesson.concept}
                   </span>
                   <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs bg-green-500/20 text-green-400">
                     <Target className="h-3 w-3" />
                     Lesson {index + 1}
+                  </span>
+                  <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs ${
+                    lesson.difficulty === 'beginner' ? 'bg-green-500/20 text-green-400' :
+                    lesson.difficulty === 'intermediate' ? 'bg-yellow-500/20 text-yellow-400' :
+                    lesson.difficulty === 'advanced' ? 'bg-orange-500/20 text-orange-400' :
+                    'bg-red-500/20 text-red-400'
+                  }`}>
+                    {lesson.difficulty.charAt(0).toUpperCase() + lesson.difficulty.slice(1)}
                   </span>
                 </div>
               </GameCard>

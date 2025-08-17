@@ -12,6 +12,7 @@ import Quests from "./pages/Quests";
 import Quest from "./pages/Quest";
 import Leaderboard from "./pages/Leaderboard";
 import Auth from "./pages/Auth";
+import Profile from "./pages/Profile";
 import { Navbar } from "./components/Navbar";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/quest/:id" element={<Quest />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/profile" element={<Profile />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
