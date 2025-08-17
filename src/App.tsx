@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Lessons from "./pages/Lessons";
 import Lesson from "./pages/Lesson";
+import Certificate from "./pages/Certificate";
 import Quests from "./pages/Quests";
 import Quest from "./pages/Quest";
 import Leaderboard from "./pages/Leaderboard";
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/lessons" element={<Lessons />} />
           <Route path="/lesson/:id" element={<Lesson />} />
+          <Route path="/certificate" element={<Certificate />} />
           <Route path="/quests" element={<Quests />} />
           <Route path="/quest/:id" element={<Quest />} />
           <Route path="/leaderboard" element={<Leaderboard />} />

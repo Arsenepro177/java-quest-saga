@@ -13,14 +13,31 @@ const fakeEvaluate = (lessonId: string, code: string) => {
     L1: (c) => c.includes("Welcome,") && c.includes("println"),
     L2: (c) => c.includes("% 2") && (c.includes("even") || c.includes("odd")),
     L3: (c) => c.includes("for (") || c.includes("n*(n+1)/2"),
+    L4: (c) => c.includes("max") && c.includes("nextInt"),
+    L5: (c) => c.includes("charAt") || c.includes("toLowerCase"),
+    L6: (c) => c.includes("prev") && (c.includes("current") || c.includes("fib")),
+    L7: (c) => c.includes("average") && c.includes("highest") && c.includes("PASS"),
   };
   const pass = rules[lessonId]?.(code) ?? false;
+  
+  // Generate sample output based on lesson
+  const sampleOutputs: Record<string, string> = {
+    L1: "Welcome, Alice!",
+    L2: code.includes("% 2") ? "even" : "odd", 
+    L3: "55",
+    L4: "8",
+    L5: code.includes("racecar") ? "true" : "false",
+    L6: "13",
+    L7: "Alice: 85 - PASS\nBob: 92 - PASS\nCharlie: 58 - FAIL\nClass Average: 78.33\nHighest Score: 92 (Bob)\nLowest Score: 58 (Charlie)"
+  };
+  
   return {
     status: pass ? "passed" : "failed",
     tests_passed: pass ? l.tests.length : Math.max(0, Math.floor(l.tests.length / 2)),
     tests_total: l.tests.length,
     hint: pass ? undefined : l.hints[0],
     awarded_xp: pass ? l.xp_reward : 0,
+    output: sampleOutputs[lessonId] || "Output will appear here..."
   };
 };
 
@@ -29,6 +46,11 @@ const Lesson = () => {
   const lesson = useMemo(() => sampleLessons.find((l) => l.id === id), [id]);
   const [code, setCode] = useState(lesson?.starter_code || "");
   const [result, setResult] = useState<ReturnType<typeof fakeEvaluate> | null>(null);
+  const [output, setOutput] = useState<string>("");
+  
+  const currentLessonIndex = sampleLessons.findIndex(l => l.id === id);
+  const nextLesson = currentLessonIndex < sampleLessons.length - 1 ? sampleLessons[currentLessonIndex + 1] : null;
+  const prevLesson = currentLessonIndex > 0 ? sampleLessons[currentLessonIndex - 1] : null;
 
   if (!lesson) {
     return (
@@ -51,7 +73,7 @@ const Lesson = () => {
             </Link>
           </div>
           <h1 className="text-4xl font-bold text-primary-foreground mb-2">{lesson.title}</h1>
-          <div className="text-muted-foreground">Lesson 2 Overview • 2/15</div>
+          <div className="text-muted-foreground">Lesson {currentLessonIndex + 1} • {currentLessonIndex + 1}/7 Beginner Course</div>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">
@@ -98,7 +120,11 @@ const Lesson = () => {
                 </Button>
                 <Button
                   variant="game"
-                  onClick={() => setResult(fakeEvaluate(lesson.id, code))}
+                  onClick={() => {
+                    const evalResult = fakeEvaluate(lesson.id, code);
+                    setResult(evalResult);
+                    setOutput(evalResult.output);
+                  }}
                   className="flex-1"
                 >
                   ✓ Check Answer
@@ -166,10 +192,48 @@ const Lesson = () => {
               </div>
             </div>
 
-            <div className="text-center">
-              <Button variant="outline" className="w-full" asChild>
-                <Link to="/lessons">Continue to Next Lesson →</Link>
-              </Button>
+            {/* Console Output */}
+            <div className="game-card rounded-lg p-4">
+              <div className="flex items-center gap-2 mb-3">
+                <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                <span className="text-sm font-medium text-primary-foreground">Console Output</span>
+              </div>
+              <div className="bg-gray-900 rounded p-4 font-mono text-sm min-h-[100px]">
+                {output ? (
+                  <pre className="text-green-400 whitespace-pre-wrap">{output}</pre>
+                ) : (
+                  <div className="text-gray-500 italic">Run your code to see output...</div>
+                )}
+              </div>
+            </div>
+
+            {/* Navigation */}
+            <div className="flex gap-3">
+              {prevLesson && (
+                <Button variant="outline" asChild className="flex-1">
+                  <Link to={`/lesson/${prevLesson.id}`}>← Previous</Link>
+                </Button>
+              )}
+              {nextLesson ? (
+                <Button 
+                  variant="game" 
+                  asChild 
+                  className="flex-1"
+                  disabled={!result || result.status !== 'passed'}
+                >
+                  <Link to={`/lesson/${nextLesson.id}`}>
+                    {result?.status === 'passed' ? 'Next Lesson →' : 'Complete to Continue →'}
+                  </Link>
+                </Button>
+              ) : result?.status === 'passed' ? (
+                <Button variant="game" asChild className="flex-1">
+                  <Link to="/certificate">🎓 Get Certificate →</Link>
+                </Button>
+              ) : (
+                <Button variant="outline" asChild className="flex-1">
+                  <Link to="/lessons">Back to Courses</Link>
+                </Button>
+              )}
             </div>
           </div>
         </div>

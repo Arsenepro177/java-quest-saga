@@ -198,4 +198,43 @@ export const sampleLessons: Lesson[] = [
     ],
     xp_reward: 150,
   },
+  {
+    id: "L7",
+    title: "The Grand Codex Challenge",
+    story_text:
+      "🏆 Congratulations, brave code warrior! You have mastered the fundamental arts of Java programming. Now comes your ultimate test - the Grand Codex Challenge. Create a complete program that demonstrates all your learned skills: input/output, conditionals, loops, arrays, and string manipulation. Complete this final quest to earn your official certificate as a Java Programming Initiate!",
+    explanation:
+      "This is your capstone project! You'll create a program that manages a simple student gradebook. Your program should read student names and grades, calculate averages, find the highest and lowest scores, and determine if students passed or failed. This combines all the concepts you've learned: I/O, arrays, loops, conditionals, and string operations.",
+    concept: "Capstone Project - Student Gradebook System",
+    examples: [
+      "// Combine all concepts you've learned:",
+      "Scanner sc = new Scanner(System.in); // Input/Output",
+      "String[] names = new String[count]; // Arrays", 
+      "for (int i = 0; i < count; i++) { // Loops",
+      "  if (grade >= 60) { // Conditionals",
+      "    System.out.println(name + \": PASS\"); // String manipulation",
+      "  }",
+      "}"
+    ],
+    starter_code:
+      "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int studentCount = sc.nextInt();\n    sc.nextLine(); // consume newline\n    \n    // TODO: Create a complete gradebook system that:\n    // 1. Reads student names and grades\n    // 2. Calculates class average\n    // 3. Finds highest and lowest scores\n    // 4. Shows pass/fail status (60+ is passing)\n    // 5. Displays a summary report\n  }\n}",
+    tests: [
+      { 
+        stdin: "3\nAlice\n85\nBob\n92\nCharlie\n58\n", 
+        expected: "Alice: 85 - PASS\nBob: 92 - PASS\nCharlie: 58 - FAIL\nClass Average: 78.33\nHighest Score: 92 (Bob)\nLowest Score: 58 (Charlie)\n" 
+      },
+      { 
+        stdin: "2\nDiana\n75\nEve\n88\n", 
+        expected: "Diana: 75 - PASS\nEve: 88 - PASS\nClass Average: 81.50\nHighest Score: 88 (Eve)\nLowest Score: 75 (Diana)\n" 
+      },
+    ],
+    hints: [
+      "🎯 Use arrays to store both names and grades",
+      "🔄 Use loops to read data and calculate totals",
+      "📊 Calculate average as total/count, format to 2 decimal places",
+      "🏆 Track best and worst scores with their associated names",
+      "✅ Use conditionals to determine pass/fail (grade >= 60)",
+    ],
+    xp_reward: 300,
+  },
 ];
