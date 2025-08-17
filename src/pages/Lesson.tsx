@@ -58,19 +58,28 @@ const Lesson = () => {
           {/* Left Panel - Content */}
           <div className="space-y-6">
             <div className="game-card rounded-lg p-6">
-              <h2 className="text-2xl font-bold text-primary-foreground mb-4">Starting with the absolute basics:</h2>
+              <h2 className="text-2xl font-bold text-primary-foreground mb-4">🎯 {lesson.concept}</h2>
               
-              <div className="prose prose-invert max-w-none">
-                <p className="text-gray-300 leading-relaxed mb-6">
+              <div className="prose prose-invert max-w-none mb-6">
+                <p className="text-gray-300 leading-relaxed mb-4">
                   {lesson.story_text}
                 </p>
-              </div>
-
-              <div className="mb-6 p-4 game-surface rounded-lg">
-                <h3 className="text-lg font-semibold text-primary-foreground mb-2">Version Pragma</h3>
-                <p className="text-gray-300 text-sm">
-                  All Java source code should start with proper imports and class declarations.
-                </p>
+                <div className="p-4 game-surface rounded-lg">
+                  <h3 className="text-lg font-semibold text-primary-foreground mb-3">📚 Learn the Concept</h3>
+                  <p className="text-gray-300 text-sm leading-relaxed mb-4">
+                    {lesson.explanation}
+                  </p>
+                  <div className="space-y-2">
+                    <h4 className="text-md font-medium text-primary-foreground">Code Examples:</h4>
+                    <div className="bg-gray-900 rounded p-3 font-mono text-sm">
+                      {lesson.examples.map((example, index) => (
+                        <div key={index} className="text-green-400">
+                          {example}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <div className="flex items-center justify-between mb-6">

@@ -4,6 +4,9 @@ export type Lesson = {
   id: string;
   title: string;
   story_text: string;
+  explanation: string;
+  concept: string;
+  examples: string[];
   starter_code: string;
   tests: TestCase[];
   hints: string[];
@@ -16,6 +19,14 @@ export const sampleLessons: Lesson[] = [
     title: "Guild Initiation: The Greeting Rune",
     story_text:
       "🏛️ Welcome, brave adventurer! You stand before the ancient Code Guild, its mystical doors sealed by an enchanted greeting rune. Legend says only those who can craft the perfect welcome message may enter and begin their Java quest. The gatekeeper awaits your first incantation...",
+    explanation:
+      "In Java, we use System.out.println() to display text on the screen. This is your primary way to communicate with users. The Scanner class helps us read input from users. String concatenation allows us to combine text with variables using the + operator.",
+    concept: "Basic Input/Output",
+    examples: [
+      "System.out.println(\"Hello World!\"); // Prints text",
+      "String name = \"Java\"; // Creates a string variable",
+      "System.out.println(\"Hello \" + name); // Combines strings"
+    ],
     starter_code:
       "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    String name = sc.nextLine();\n    // TODO: Cast the greeting spell: Welcome, <name>!\n  }\n}",
     tests: [
@@ -35,6 +46,17 @@ export const sampleLessons: Lesson[] = [
     title: "The Evenstone Trial",
     story_text:
       "⚡ Deep in the Crystal Caverns lies the legendary Evenstone, a mystical gem that pulses with blue light when presented with even numbers, but dims to darkness when faced with odd ones. As the cavern's guardian, you must determine the stone's reaction to help fellow adventurers navigate safely.",
+    explanation:
+      "The modulus operator (%) gives you the remainder after division. To check if a number is even, we divide by 2 and see if there's a remainder. If n % 2 equals 0, the number is even. If it equals 1, the number is odd. We use conditional statements (if/else) to make decisions in our code.",
+    concept: "Conditional Logic & Modulus Operator",
+    examples: [
+      "int x = 10; // Declare an integer variable",
+      "if (x % 2 == 0) { // Check if even",
+      "  System.out.println(\"even\");",
+      "} else {",
+      "  System.out.println(\"odd\");",
+      "}"
+    ],
     starter_code:
       "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    // TODO: Reveal if the number awakens the stone: \"even\" or \"odd\"\n  }\n}",
     tests: [
@@ -54,6 +76,16 @@ export const sampleLessons: Lesson[] = [
     title: "The River Toll",
     story_text: 
       "🌊 You approach the ancient Bridge of Algorithms, where the River Keeper demands a toll calculated in an ancient way. To cross these mystical waters, you must pay exactly the sum of all numbers from 1 to n gold coins. The bridge spirits will only lower the drawbridge if your calculation is precise.",
+    explanation:
+      "Loops allow us to repeat code multiple times. A for loop is perfect for counting from one number to another. The syntax is: for(start; condition; increment). We can use a loop to add numbers together, or use the mathematical formula n*(n+1)/2 for the sum of numbers from 1 to n.",
+    concept: "Loops & Mathematical Formulas",
+    examples: [
+      "int sum = 0; // Initialize sum to 0",
+      "for (int i = 1; i <= n; i++) { // Loop from 1 to n",
+      "  sum += i; // Add current number to sum",
+      "}",
+      "// Alternative: int sum = n * (n + 1) / 2;"
+    ],
     starter_code:
       "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    // TODO: Calculate the ancient toll: sum of 1 to n\n  }\n}",
     tests: [
@@ -74,6 +106,17 @@ export const sampleLessons: Lesson[] = [
     title: "The Dragon's Number Hoard",
     story_text:
       "🐉 In the depths of Mount Codius sleeps an ancient dragon who hoards not gold, but numbers! She awakens only when presented with the largest number from a collection. As a brave number-hunter, you must find the maximum value from her treasure pile to claim your reward.",
+    explanation:
+      "Finding the maximum value in a collection requires reading multiple inputs and comparing them. We first read how many numbers we'll receive, then use a loop to read each number. We keep track of the largest number seen so far, updating it whenever we find a bigger one. Be careful with initialization - start with the first actual number, not zero!",
+    concept: "Arrays & Finding Maximum",
+    examples: [
+      "int count = sc.nextInt(); // Read how many numbers",
+      "int max = sc.nextInt(); // Read first number as initial max",
+      "for (int i = 1; i < count; i++) { // Read remaining numbers",
+      "  int current = sc.nextInt();",
+      "  if (current > max) { max = current; }",
+      "}"
+    ],
     starter_code:
       "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int count = sc.nextInt();\n    // TODO: Find the largest number among 'count' inputs\n  }\n}",
     tests: [
@@ -94,6 +137,18 @@ export const sampleLessons: Lesson[] = [
     title: "The Palindrome Oracle",
     story_text:
       "🔮 High atop the Tower of Mirrors stands the Palindrome Oracle, an ancient seer who speaks only in words that read the same forwards and backwards. She challenges you to determine if a given word possesses this mystical property. Only true palindromes can unlock her prophetic wisdom.",
+    explanation:
+      "A palindrome reads the same forwards and backwards. To check this, we can compare characters from both ends of the string moving toward the center. Strings in Java have methods like charAt() to access individual characters and length() to get the string size. We can also use two pointers - one starting from the beginning and one from the end.",
+    concept: "String Manipulation & Two Pointers",
+    examples: [
+      "String word = \"racecar\";",
+      "boolean isPalindrome = true;",
+      "for (int i = 0; i < word.length() / 2; i++) {",
+      "  if (word.charAt(i) != word.charAt(word.length() - 1 - i)) {",
+      "    isPalindrome = false; break;",
+      "  }",
+      "}"
+    ],
     starter_code:
       "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    String word = sc.nextLine().toLowerCase();\n    // TODO: Determine if the word is a palindrome\n  }\n}",
     tests: [
@@ -115,6 +170,18 @@ export const sampleLessons: Lesson[] = [
     title: "The Fibonacci Garden",
     story_text:
       "🌻 In the enchanted Fibonacci Garden, mystical flowers bloom in a pattern discovered by ancient mathematicians. Each flower represents a number that is the sum of the two preceding ones. The Garden Keeper asks you to find the nth flower in this magical sequence to help tend the eternal garden.",
+    explanation:
+      "The Fibonacci sequence is a famous mathematical pattern where each number is the sum of the two preceding ones: 0, 1, 1, 2, 3, 5, 8, 13... We can calculate this efficiently using iteration, keeping track of just the previous two numbers instead of calculating everything from scratch each time. This is much faster than recursion for large numbers.",
+    concept: "Mathematical Sequences & Efficient Algorithms",
+    examples: [
+      "if (n <= 1) return n; // Base cases",
+      "int prev1 = 0, prev2 = 1; // First two numbers",
+      "for (int i = 2; i <= n; i++) {",
+      "  int current = prev1 + prev2; // Sum of previous two",
+      "  prev1 = prev2; // Move forward",
+      "  prev2 = current;",
+      "}"
+    ],
     starter_code:
       "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    Scanner sc = new Scanner(System.in);\n    int n = sc.nextInt();\n    // TODO: Find the nth Fibonacci number (starting: 0, 1, 1, 2, 3, 5...)\n  }\n}",
     tests: [
