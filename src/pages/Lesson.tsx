@@ -8,7 +8,7 @@ import { SEO } from "@/components/SEO";
 
 const fakeEvaluate = (lessonId: string, code: string) => {
   // Temporary heuristic grading to simulate judge
-  const l = sampleLessons.find((x) => x.id === lessonId)!;
+  const l = expandedLessons.find((x) => x.id === lessonId)!
   const rules: Record<string, (code: string) => boolean> = {
     L1: (c) => c.includes("Welcome,") && c.includes("println"),
     L2: (c) => c.includes("% 2") && (c.includes("even") || c.includes("odd")),

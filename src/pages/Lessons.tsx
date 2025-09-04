@@ -42,7 +42,9 @@ const Lessons = () => {
                 progress={progressPercent}
                 xpReward={lesson.xp_reward}
                 timeEstimate={`~${lesson.estimated_time} min`}
-                difficulty={lesson.difficulty}
+                difficulty={lesson.difficulty === 'beginner' ? 'easy' : 
+                          lesson.difficulty === 'intermediate' ? 'medium' :
+                          lesson.difficulty === 'advanced' ? 'hard' : 'easy'}
                 isCompleted={isCompleted}
                 onStart={() => window.location.href = `/lesson/${lesson.id}`}
               >

@@ -5,9 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/components/ui/use-toast";
+import { CardCollection } from "@/components/CardCollection";
+import { Leaderboard } from "@/components/Leaderboard";
 import { 
   User, 
   Trophy, 
@@ -18,7 +21,9 @@ import {
   Award,
   Edit3,
   Save,
-  X
+  X,
+  Crown,
+  Users
 } from "lucide-react";
 
 interface UserStats {
@@ -150,8 +155,17 @@ export const UserProfile = () => {
 
   return (
     <div className="space-y-6">
-      {/* Profile Header */}
-      <Card className="game-card">
+      <Tabs defaultValue="overview" className="w-full">
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="cards">Cards</TabsTrigger>
+          <TabsTrigger value="leaderboard">Rankings</TabsTrigger>
+          <TabsTrigger value="achievements">Achievements</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="overview" className="space-y-6">
+          {/* Profile Header */}
+          <Card className="game-card">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-primary-foreground">
             <User className="h-5 w-5" />
@@ -251,59 +265,71 @@ export const UserProfile = () => {
         </Card>
       </div>
 
-      {/* Achievements */}
-      <Card className="game-card">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-primary-foreground">
-            <Award className="h-5 w-5" />
-            Achievements
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-            {getAchievements().map((achievement, index) => (
-              <div key={index} className="text-center p-3 game-surface rounded-lg">
-                <div className="text-2xl mb-1">{achievement.icon}</div>
-                <div className="text-xs text-primary-foreground font-medium">{achievement.name}</div>
+          {/* Learning Progress */}
+          <Card className="game-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-primary-foreground">
+                <Target className="h-5 w-5" />
+                Learning Progress
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div className="space-y-2">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Lessons Completed</span>
+                    <span className="text-primary-foreground font-medium">{stats.lessons_completed}/25</span>
+                  </div>
+                  <Progress value={(stats.lessons_completed / 25) * 100} className="h-2" />
+                </div>
+                
+                <div className="space-y-2">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Max Streak</span>
+                    <span className="text-primary-foreground font-medium">{stats.max_streak} days</span>
+                  </div>
+                  <Progress value={Math.min((stats.max_streak / 30) * 100, 100)} className="h-2" />
+                </div>
               </div>
-            ))}
-            {getAchievements().length === 0 && (
-              <div className="col-span-full text-center text-muted-foreground py-8">
-                Complete lessons to unlock achievements!
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
+        </TabsContent>
 
-      {/* Learning Progress */}
-      <Card className="game-card">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-primary-foreground">
-            <Target className="h-5 w-5" />
-            Learning Progress
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Lessons Completed</span>
-                <span className="text-primary-foreground font-medium">{stats.lessons_completed}/25</span>
+        <TabsContent value="cards">
+          <CardCollection userLevel={stats.level} />
+        </TabsContent>
+
+        <TabsContent value="leaderboard">
+          <Leaderboard />
+        </TabsContent>
+
+        <TabsContent value="achievements">
+          {/* Achievements */}
+          <Card className="game-card">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-primary-foreground">
+                <Award className="h-5 w-5" />
+                Achievements
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                {getAchievements().map((achievement, index) => (
+                  <div key={index} className="text-center p-3 game-surface rounded-lg">
+                    <div className="text-2xl mb-1">{achievement.icon}</div>
+                    <div className="text-xs text-primary-foreground font-medium">{achievement.name}</div>
+                  </div>
+                ))}
+                {getAchievements().length === 0 && (
+                  <div className="col-span-full text-center text-muted-foreground py-8">
+                    Complete lessons to unlock achievements!
+                  </div>
+                )}
               </div>
-              <Progress value={(stats.lessons_completed / 25) * 100} className="h-2" />
-            </div>
-            
-            <div className="space-y-2">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Max Streak</span>
-                <span className="text-primary-foreground font-medium">{stats.max_streak} days</span>
-              </div>
-              <Progress value={Math.min((stats.max_streak / 30) * 100, 100)} className="h-2" />
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 };
