@@ -222,6 +222,25 @@ const Lesson = () => {
                 <p className="text-gray-300 leading-relaxed mb-4">
                   {lesson.story_text}
                 </p>
+                
+                <div className="p-4 game-surface rounded-lg mb-4">
+                  <h3 className="text-lg font-semibold text-primary-foreground mb-3">🎯 Your Task</h3>
+                  <div className="text-gray-300 text-sm leading-relaxed">
+                    {(() => {
+                      const taskDescriptions: Record<string, string> = {
+                        L1: "Create a program that reads a name and prints 'Welcome, <name>!' to greet the user.",
+                        L2: "Write code that reads a number and determines if it's 'even' or 'odd' using the modulus operator.",
+                        L3: "Calculate the sum of all integers from 1 to n using either a loop or the mathematical formula.",
+                        L4: "Format player information as: 'Player: <name> | Score: <score> | Average: <average with 2 decimals>'",
+                        L5: "Find and display both the maximum and minimum values from a list of numbers.",
+                        L6: "Count and sum positive numbers, negative numbers, and zeros separately from the input.",
+                        L7: "Read a matrix of numbers and calculate the sum of all elements using nested loops."
+                      };
+                      return taskDescriptions[lesson.id] || "Complete the coding challenge using the concepts learned.";
+                    })()}
+                  </div>
+                </div>
+                
                 <div className="p-4 game-surface rounded-lg">
                   <h3 className="text-lg font-semibold text-primary-foreground mb-3">📚 Learn the Concept</h3>
                   <p className="text-gray-300 text-sm leading-relaxed mb-4">
