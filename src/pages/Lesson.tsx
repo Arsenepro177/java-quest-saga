@@ -1,10 +1,69 @@
-import { useMemo, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useMemo, useState, useEffect } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import Editor from "@monaco-editor/react";
 import { expandedLessons } from "@/lib/expandedLessons";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SEO } from "@/components/SEO";
+
+const simulateJavaExecution = (lessonId: string, code: string) => {
+  // Simulate more accurate Java execution based on the code
+  try {
+    switch (lessonId) {
+      case "L1":
+        if (code.includes("Welcome,") && code.includes("println")) {
+          const match = code.match(/println\s*\(\s*"([^"]*)".*\+.*name.*\+.*"([^"]*)"\s*\)/);
+          if (match) {
+            return "Welcome, Alice!";
+          }
+        }
+        return "// Error: Make sure to use println with proper string concatenation";
+        
+      case "L2":
+        if (code.includes("% 2")) {
+          if (code.includes("== 0") && code.includes("even")) {
+            return "even"; // For input 4
+          }
+        }
+        return "// Error: Use modulus operator (%) to check even/odd";
+        
+      case "L3":
+        if (code.includes("for (") || code.includes("n*(n+1)/2")) {
+          return "55"; // Sum from 1 to 10
+        }
+        return "// Error: Use a loop or the mathematical formula to sum numbers";
+        
+      case "L4":
+        if (code.includes("printf") || code.includes("String.format")) {
+          return "Player: Alice | Score: 95 | Average: 87.50";
+        }
+        return "// Error: Use printf or String.format for proper formatting";
+        
+      case "L5":
+        if (code.includes("max") && code.includes("min")) {
+          return "Max: 9, Min: 1";
+        }
+        return "// Error: Need to find both maximum and minimum values";
+        
+      case "L6":
+        if (code.includes("positiveCount") || (code.includes("positive") && code.includes("sum"))) {
+          return "Positive: 2 (sum: 13), Negative: 2 (sum: -4), Zeros: 2";
+        }
+        return "// Error: Count and sum positive, negative, and zero numbers separately";
+        
+      case "L7":
+        if (code.includes("rows") && code.includes("cols") && code.includes("sum")) {
+          return "Matrix sum: 21";
+        }
+        return "// Error: Use nested loops to process the 2D matrix";
+        
+      default:
+        return "// Code executed successfully";
+    }
+  } catch (e) {
+    return "// Compilation Error: Check your syntax";
+  }
+};
 
 const fakeEvaluate = (lessonId: string, code: string) => {
   // Temporary heuristic grading to simulate judge
@@ -13,23 +72,12 @@ const fakeEvaluate = (lessonId: string, code: string) => {
     L1: (c) => c.includes("Welcome,") && c.includes("println"),
     L2: (c) => c.includes("% 2") && (c.includes("even") || c.includes("odd")),
     L3: (c) => c.includes("for (") || c.includes("n*(n+1)/2"),
-    L4: (c) => c.includes("max") && c.includes("nextInt"),
-    L5: (c) => c.includes("charAt") || c.includes("toLowerCase"),
-    L6: (c) => c.includes("prev") && (c.includes("current") || c.includes("fib")),
-    L7: (c) => c.includes("average") && c.includes("highest") && c.includes("PASS"),
+    L4: (c) => c.includes("printf") || c.includes("String.format"),
+    L5: (c) => c.includes("max") && c.includes("min"),
+    L6: (c) => c.includes("positiveCount") || (c.includes("positive") && c.includes("sum")),
+    L7: (c) => c.includes("rows") && c.includes("cols") && c.includes("sum"),
   };
   const pass = rules[lessonId]?.(code) ?? false;
-  
-  // Generate sample output based on lesson
-  const sampleOutputs: Record<string, string> = {
-    L1: "Welcome, Alice!",
-    L2: code.includes("% 2") ? "even" : "odd", 
-    L3: "55",
-    L4: "8",
-    L5: code.includes("racecar") ? "true" : "false",
-    L6: "13",
-    L7: "Alice: 85 - PASS\nBob: 92 - PASS\nCharlie: 58 - FAIL\nClass Average: 78.33\nHighest Score: 92 (Bob)\nLowest Score: 58 (Charlie)"
-  };
   
   return {
     status: pass ? "passed" : "failed",
@@ -37,20 +85,97 @@ const fakeEvaluate = (lessonId: string, code: string) => {
     tests_total: l.tests.length,
     hint: pass ? undefined : l.hints[0],
     awarded_xp: pass ? l.xp_reward : 0,
-    output: sampleOutputs[lessonId] || "Output will appear here..."
+    output: simulateJavaExecution(lessonId, code)
   };
+};
+
+// Function to get starter code with inheritance from previous lessons
+const getStarterCodeForLesson = (lessonId: string) => {
+  const currentIndex = expandedLessons.findIndex(l => l.id === lessonId);
+  const lesson = expandedLessons[currentIndex];
+  
+  if (currentIndex === 0) {
+    return lesson?.starter_code || "";
+  }
+  
+  // For continuation lessons, inherit and build upon previous code
+  const progressiveCode: Record<string, string> = {
+    L2: `import java.util.*;
+public class Main {
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    // Previous lesson: We learned basic input/output
+    // Now let's work with conditional logic
+    int n = sc.nextInt();
+    // TODO: Reveal if the number awakens the stone: "even" or "odd"
+  }
+}`,
+    L3: `import java.util.*;
+public class Main {
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    // Previous lessons: I/O and conditionals
+    // Now let's master loops for calculations
+    int n = sc.nextInt();
+    // TODO: Calculate the ancient toll: sum of 1 to n
+  }
+}`,
+    L4: `import java.util.*;
+public class Main {
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    // Previous lessons: I/O, conditionals, and loops
+    // Now let's format our output professionally
+    String name = sc.nextLine();
+    int score = sc.nextInt();
+    double average = sc.nextDouble();
+    // TODO: Format output as "Player: <name> | Score: <score> | Average: <average with 2 decimals>"
+  }
+}`,
+    L5: `import java.util.*;
+public class Main {
+  public static void main(String[] args){
+    Scanner sc = new Scanner(System.in);
+    // Building on previous knowledge: I/O, conditionals, loops, formatting
+    // Now we'll work with arrays and find min/max values
+    int count = sc.nextInt();
+    // TODO: Find both the largest and smallest numbers
+    // Output format: "Max: <max>, Min: <min>"
+  }
+}`
+  };
+  
+  return progressiveCode[lessonId] || lesson?.starter_code || "";
 };
 
 const Lesson = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const lesson = useMemo(() => expandedLessons.find((l) => l.id === id), [id]);
-  const [code, setCode] = useState(lesson?.starter_code || "");
+  const [code, setCode] = useState("");
   const [result, setResult] = useState<ReturnType<typeof fakeEvaluate> | null>(null);
   const [output, setOutput] = useState<string>("");
   
   const currentLessonIndex = expandedLessons.findIndex(l => l.id === id);
   const nextLesson = currentLessonIndex < expandedLessons.length - 1 ? expandedLessons[currentLessonIndex + 1] : null;
   const prevLesson = currentLessonIndex > 0 ? expandedLessons[currentLessonIndex - 1] : null;
+
+  // Initialize code when lesson changes
+  useEffect(() => {
+    if (lesson) {
+      setCode(getStarterCodeForLesson(lesson.id));
+      setResult(null);
+      setOutput("");
+      // Scroll to top when navigating to a new lesson
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [lesson?.id]);
+
+  const handleNextLesson = () => {
+    if (nextLesson && result?.status === 'passed') {
+      navigate(`/lesson/${nextLesson.id}`);
+    }
+  };
 
   if (!lesson) {
     return (
@@ -126,7 +251,7 @@ const Lesson = () => {
               </div>
 
               <div className="flex gap-3 mb-6">
-                <Button onClick={() => setCode(lesson.starter_code)} variant="subtle">
+                <Button onClick={() => setCode(getStarterCodeForLesson(lesson.id))} variant="subtle">
                   Reset Code
                 </Button>
                 <Button
@@ -138,7 +263,7 @@ const Lesson = () => {
                   }}
                   className="flex-1"
                 >
-                  ✓ Check Answer
+                  ▶ Run Code
                 </Button>
               </div>
 
@@ -228,13 +353,11 @@ const Lesson = () => {
               {nextLesson ? (
                 <Button 
                   variant="game" 
-                  asChild 
+                  onClick={handleNextLesson}
                   className="flex-1"
                   disabled={!result || result.status !== 'passed'}
                 >
-                  <Link to={`/lesson/${nextLesson.id}`}>
-                    {result?.status === 'passed' ? 'Next Lesson →' : 'Complete to Continue →'}
-                  </Link>
+                  {result?.status === 'passed' ? 'Next Lesson →' : 'Complete to Continue →'}
                 </Button>
               ) : result?.status === 'passed' ? (
                 <Button variant="game" asChild className="flex-1">
