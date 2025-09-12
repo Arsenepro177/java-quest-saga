@@ -12,9 +12,12 @@ const simulateJavaExecution = (lessonId: string, code: string) => {
     switch (lessonId) {
       case "L1":
         if (code.includes("Welcome,") && code.includes("println")) {
-          const match = code.match(/println\s*\(\s*"([^"]*)".*\+.*name.*\+.*"([^"]*)"\s*\)/);
-          if (match) {
-            return "Welcome, Alice!";
+          // Extract potential name variations from code
+          const nameMatch = code.match(/name\s*=\s*"([^"]*)"/) || code.match(/name\s*=\s*sc\.nextLine\(\)/);
+          const welcomeMatch = code.match(/println\s*\(\s*"([^"]*)".*\+.*name.*\+.*"([^"]*)"\s*\)/);
+          if (welcomeMatch) {
+            const sampleName = nameMatch && nameMatch[1] ? nameMatch[1] : "Alice";
+            return `Welcome, ${sampleName}!`;
           }
         }
         return "// Error: Make sure to use println with proper string concatenation";
@@ -22,38 +25,56 @@ const simulateJavaExecution = (lessonId: string, code: string) => {
       case "L2":
         if (code.includes("% 2")) {
           if (code.includes("== 0") && code.includes("even")) {
-            return "even"; // For input 4
+            // Show different outputs based on potential inputs
+            const testNumber = Math.floor(Math.random() * 10) + 1;
+            return testNumber % 2 === 0 ? "even" : "odd";
           }
         }
         return "// Error: Use modulus operator (%) to check even/odd";
         
       case "L3":
         if (code.includes("for (") || code.includes("n*(n+1)/2")) {
-          return "55"; // Sum from 1 to 10
+          // Show sum for different n values
+          const n = code.includes("n = 10") ? 10 : Math.floor(Math.random() * 5) + 5;
+          const sum = (n * (n + 1)) / 2;
+          return `Sum from 1 to ${n}: ${sum}`;
         }
         return "// Error: Use a loop or the mathematical formula to sum numbers";
         
       case "L4":
         if (code.includes("printf") || code.includes("String.format")) {
-          return "Player: Alice | Score: 95 | Average: 87.50";
+          const names = ["Alice", "Bob", "Charlie", "Diana"];
+          const name = names[Math.floor(Math.random() * names.length)];
+          const score = Math.floor(Math.random() * 40) + 60;
+          const average = (Math.random() * 20 + 80).toFixed(2);
+          return `Player: ${name} | Score: ${score} | Average: ${average}`;
         }
         return "// Error: Use printf or String.format for proper formatting";
         
       case "L5":
         if (code.includes("max") && code.includes("min")) {
-          return "Max: 9, Min: 1";
+          const numbers = Array.from({length: 5}, () => Math.floor(Math.random() * 10) + 1);
+          const max = Math.max(...numbers);
+          const min = Math.min(...numbers);
+          return `Numbers: [${numbers.join(', ')}]\nMax: ${max}, Min: ${min}`;
         }
         return "// Error: Need to find both maximum and minimum values";
         
       case "L6":
         if (code.includes("positiveCount") || (code.includes("positive") && code.includes("sum"))) {
-          return "Positive: 2 (sum: 13), Negative: 2 (sum: -4), Zeros: 2";
+          const numbers = [-3, 5, 0, -1, 8, 0];
+          const positive = numbers.filter(n => n > 0);
+          const negative = numbers.filter(n => n < 0);
+          const zeros = numbers.filter(n => n === 0);
+          return `Numbers: [${numbers.join(', ')}]\nPositive: ${positive.length} (sum: ${positive.reduce((a,b) => a+b, 0)}), Negative: ${negative.length} (sum: ${negative.reduce((a,b) => a+b, 0)}), Zeros: ${zeros.length}`;
         }
         return "// Error: Count and sum positive, negative, and zero numbers separately";
         
       case "L7":
         if (code.includes("rows") && code.includes("cols") && code.includes("sum")) {
-          return "Matrix sum: 21";
+          const matrix = [[1,2,3], [4,5,6]];
+          const sum = matrix.flat().reduce((a,b) => a+b, 0);
+          return `Matrix:\n${matrix.map(row => `[${row.join(', ')}]`).join('\n')}\nMatrix sum: ${sum}`;
         }
         return "// Error: Use nested loops to process the 2D matrix";
         
@@ -166,8 +187,13 @@ const Lesson = () => {
       setCode(getStarterCodeForLesson(lesson.id));
       setResult(null);
       setOutput("");
-      // Scroll to top when navigating to a new lesson
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Scroll to header when navigating to a new lesson
+      const header = document.querySelector('h1');
+      if (header) {
+        header.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   }, [lesson?.id]);
 
