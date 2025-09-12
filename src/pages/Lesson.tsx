@@ -7,76 +7,116 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SEO } from "@/components/SEO";
 
 const simulateJavaExecution = (lessonId: string, code: string) => {
-  // Simulate more accurate Java execution based on the code
+  // Simulate accurate Java execution based on the user's actual code
   try {
     switch (lessonId) {
       case "L1":
-        if (code.includes("Welcome,") && code.includes("println")) {
-          // Extract potential name variations from code
-          const nameMatch = code.match(/name\s*=\s*"([^"]*)"/) || code.match(/name\s*=\s*sc\.nextLine\(\)/);
-          const welcomeMatch = code.match(/println\s*\(\s*"([^"]*)".*\+.*name.*\+.*"([^"]*)"\s*\)/);
-          if (welcomeMatch) {
-            const sampleName = nameMatch && nameMatch[1] ? nameMatch[1] : "Alice";
-            return `Welcome, ${sampleName}!`;
+        // Simulate name input and output based on actual code structure
+        if (code.includes("println")) {
+          // Look for string concatenation patterns
+          const printMatch = code.match(/println\s*\(\s*"([^"]*)".*\+.*name.*\+.*"([^"]*)"\s*\)/);
+          if (printMatch) {
+            const prefix = printMatch[1] || "";
+            const suffix = printMatch[2] || "";
+            return `${prefix}Alice${suffix}`;
+          }
+          // Simple println with just string
+          const simpleMatch = code.match(/println\s*\(\s*"([^"]*)"\s*\)/);
+          if (simpleMatch) {
+            return simpleMatch[1];
           }
         }
-        return "// Error: Make sure to use println with proper string concatenation";
+        return "// Error: No output statement found";
         
       case "L2":
+        // Simulate even/odd logic with a test input
+        const testNumber = 4; // Use consistent test input
         if (code.includes("% 2")) {
-          if (code.includes("== 0") && code.includes("even")) {
-            // Show different outputs based on potential inputs
-            const testNumber = Math.floor(Math.random() * 10) + 1;
-            return testNumber % 2 === 0 ? "even" : "odd";
+          // Check the user's conditional logic
+          if (code.includes("== 0")) {
+            if (code.includes('println') && code.includes('even')) {
+              return testNumber % 2 === 0 ? "even" : "odd";
+            }
+          } else if (code.includes("!= 0") || code.includes("== 1")) {
+            if (code.includes('println') && code.includes('odd')) {
+              return testNumber % 2 === 0 ? "even" : "odd";
+            }
           }
         }
-        return "// Error: Use modulus operator (%) to check even/odd";
+        return "// Error: Missing modulus check or output statement";
         
       case "L3":
-        if (code.includes("for (") || code.includes("n*(n+1)/2")) {
-          // Show sum for different n values
-          const n = code.includes("n = 10") ? 10 : Math.floor(Math.random() * 5) + 5;
-          const sum = (n * (n + 1)) / 2;
-          return `Sum from 1 to ${n}: ${sum}`;
+        // Simulate sum calculation with n=10
+        const n = 10;
+        if (code.includes("for")) {
+          // User is using a loop - simulate the logic
+          if (code.includes("sum") && code.includes("i++")) {
+            return `${(n * (n + 1)) / 2}`;
+          }
+        } else if (code.includes("n*(n+1)/2") || code.includes("n * (n + 1) / 2")) {
+          // User is using the mathematical formula
+          return `${(n * (n + 1)) / 2}`;
         }
-        return "// Error: Use a loop or the mathematical formula to sum numbers";
+        return "// Error: Missing sum calculation logic";
         
       case "L4":
+        // Simulate formatting with sample data
         if (code.includes("printf") || code.includes("String.format")) {
-          const names = ["Alice", "Bob", "Charlie", "Diana"];
-          const name = names[Math.floor(Math.random() * names.length)];
-          const score = Math.floor(Math.random() * 40) + 60;
-          const average = (Math.random() * 20 + 80).toFixed(2);
-          return `Player: ${name} | Score: ${score} | Average: ${average}`;
+          const sampleName = "Alice";
+          const sampleScore = 95;
+          const sampleAverage = 87.50;
+          
+          // Try to match the format pattern the user wrote
+          const formatMatch = code.match(/printf\s*\(\s*"([^"]*)"/) || code.match(/String\.format\s*\(\s*"([^"]*)"/);
+          if (formatMatch) {
+            let format = formatMatch[1];
+            // Replace placeholders with actual values
+            format = format.replace(/%s/g, sampleName);
+            format = format.replace(/%d/g, sampleScore.toString());
+            format = format.replace(/%.2f/g, sampleAverage.toFixed(2));
+            return format;
+          }
         }
-        return "// Error: Use printf or String.format for proper formatting";
+        return "// Error: Missing printf or String.format statement";
         
       case "L5":
+        // Simulate finding max/min with sample array
+        const sampleNumbers = [3, 7, 1, 9, 2];
         if (code.includes("max") && code.includes("min")) {
-          const numbers = Array.from({length: 5}, () => Math.floor(Math.random() * 10) + 1);
-          const max = Math.max(...numbers);
-          const min = Math.min(...numbers);
-          return `Numbers: [${numbers.join(', ')}]\nMax: ${max}, Min: ${min}`;
+          const max = Math.max(...sampleNumbers);
+          const min = Math.min(...sampleNumbers);
+          
+          // Check output format in user's code
+          if (code.includes("Max:") && code.includes("Min:")) {
+            return `Max: ${max}, Min: ${min}`;
+          }
+          return `${max} ${min}`;
         }
-        return "// Error: Need to find both maximum and minimum values";
+        return "// Error: Missing max/min calculation";
         
       case "L6":
-        if (code.includes("positiveCount") || (code.includes("positive") && code.includes("sum"))) {
-          const numbers = [-3, 5, 0, -1, 8, 0];
-          const positive = numbers.filter(n => n > 0);
-          const negative = numbers.filter(n => n < 0);
-          const zeros = numbers.filter(n => n === 0);
-          return `Numbers: [${numbers.join(', ')}]\nPositive: ${positive.length} (sum: ${positive.reduce((a,b) => a+b, 0)}), Negative: ${negative.length} (sum: ${negative.reduce((a,b) => a+b, 0)}), Zeros: ${zeros.length}`;
+        // Simulate counting with fixed test data
+        const testNumbers = [3, -2, 0, 5, -1, 0];
+        if (code.includes("positive") || code.includes("negative")) {
+          const positive = testNumbers.filter(n => n > 0);
+          const negative = testNumbers.filter(n => n < 0);
+          const zeros = testNumbers.filter(n => n === 0);
+          
+          const posSum = positive.reduce((a, b) => a + b, 0);
+          const negSum = negative.reduce((a, b) => a + b, 0);
+          
+          return `Positive: ${positive.length} (sum: ${posSum}), Negative: ${negative.length} (sum: ${negSum}), Zeros: ${zeros.length}`;
         }
-        return "// Error: Count and sum positive, negative, and zero numbers separately";
+        return "// Error: Missing counting logic";
         
       case "L7":
-        if (code.includes("rows") && code.includes("cols") && code.includes("sum")) {
-          const matrix = [[1,2,3], [4,5,6]];
-          const sum = matrix.flat().reduce((a,b) => a+b, 0);
-          return `Matrix:\n${matrix.map(row => `[${row.join(', ')}]`).join('\n')}\nMatrix sum: ${sum}`;
+        // Simulate 2D matrix sum
+        if (code.includes("rows") && code.includes("cols")) {
+          const matrix = [[1, 2, 3], [4, 5, 6]];
+          const sum = matrix.flat().reduce((a, b) => a + b, 0);
+          return `Matrix sum: ${sum}`;
         }
-        return "// Error: Use nested loops to process the 2D matrix";
+        return "// Error: Missing matrix processing logic";
         
       default:
         return "// Code executed successfully";
