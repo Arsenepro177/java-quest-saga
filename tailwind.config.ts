@@ -18,7 +18,16 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				display: ['"Germania One"', 'Impact', 'sans-serif'],
+				sans: ['Barlow', 'system-ui', 'sans-serif'],
+				mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+			},
 			colors: {
+				ember: 'hsl(var(--ember))',
+				steel: 'hsl(var(--steel))',
+				trophy: 'hsl(var(--brand-accent))',
+				win: 'hsl(var(--win))',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

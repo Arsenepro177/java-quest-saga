@@ -1,73 +1,29 @@
-# Welcome to your Lovable project
+# Clash of Devs
 
-## Project info
+Apprendre JavaScript et Python en combattant : des formations du débutant au professionnel, et des duels de code où le premier à résoudre le problème gagne.
 
-**URL**: https://lovable.dev/projects/228c7d76-df82-4797-99b2-ea20dc700d5f
-
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/228c7d76-df82-4797-99b2-ea20dc700d5f) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Lancer le projet
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev     # http://localhost:8080
+npm test        # règles du jeu et validité des exercices (demande python3)
 ```
 
-**Edit a file directly in GitHub**
+## Activer les duels entre joueurs
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Les duels, les niveaux et le classement sont arbitrés par la base Supabase. Exécute une fois `supabase/migrations/20261228120000_arena.sql` dans l'éditeur SQL du projet Supabase. Tant que ce n'est pas fait, l'application propose seulement les combats contre l'ordinateur, avec une progression gardée dans le navigateur.
 
-**Use GitHub Codespaces**
+## Où se trouve quoi
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- `src/lib/arena/challenges.ts` : les défis de combat (5 domaines, 4 paliers)
+- `src/lib/training.ts` : les leçons
+- `src/lib/arena/rules.ts` : niveaux, séries, trophées (mêmes règles que la migration SQL)
+- `src/lib/arena/backend.ts` : arbitre en ligne (Supabase) et arbitre local (invités)
+- `src/lib/runner/` : exécution du code du joueur dans un Web Worker, Python passant par Pyodide
 
-## What technologies are used for this project?
+Pour ajouter un défi : l'écrire dans `challenges.ts`, l'ajouter à la table `arena_challenges` par une nouvelle migration, et donner sa solution dans `tests/solutions.py`.
 
-This project is built with:
+## Limite connue
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/228c7d76-df82-4797-99b2-ea20dc700d5f) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Le code s'exécute dans le navigateur du joueur, qui annonce lui-même le nombre de tests réussis. La base décide du vainqueur, du temps et des récompenses, mais un tricheur déterminé peut annoncer une fausse réussite. Avant toute compétition à enjeu, il faudra rejouer le code côté serveur.
