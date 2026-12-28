@@ -14,6 +14,10 @@ npm test        # règles du jeu et validité des exercices (demande python3)
 
 Les duels, les niveaux et le classement sont arbitrés par la base Supabase. Exécute une fois `supabase/migrations/20261228120000_arena.sql` dans l'éditeur SQL du projet Supabase. Tant que ce n'est pas fait, l'application propose seulement les combats contre l'ordinateur, avec une progression gardée dans le navigateur.
 
+## Mise en ligne
+
+Le site est publié par Vercel sur https://questsaga.vercel.app à partir de la branche `main` de ce dépôt. `vercel.json` renvoie toutes les pages vers `index.html` ; sans lui, recharger une page donne une erreur 404. L'adresse du site doit aussi être indiquée dans Supabase (Authentication, URL Configuration, Site URL).
+
 ## Où se trouve quoi
 
 - `src/lib/arena/challenges.ts` : les défis de combat (5 domaines, 4 paliers)
