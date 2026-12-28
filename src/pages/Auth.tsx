@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { SEO } from "@/components/SEO";
-import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { APP_NAME } from "@/lib/arena/rules";
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -27,7 +27,7 @@ const Auth = () => {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        toast({ title: "Welcome back!", description: "You are now signed in." });
+        toast({ title: "Te revoilà, guerrier." });
         navigate("/", { replace: true });
       } else {
         const redirectUrl = `${window.location.origin}/`;
@@ -37,10 +37,10 @@ const Auth = () => {
           options: { emailRedirectTo: redirectUrl },
         });
         if (error) throw error;
-        toast({ title: "Check your email", description: "Confirm your email to finish signing up." });
+        toast({ title: "Vérifie tes e-mails", description: "Confirme ton adresse pour terminer l'inscription." });
       }
-    } catch (err: any) {
-      toast({ title: "Authentication error", description: err.message, variant: "destructive" });
+    } catch (err) {
+      toast({ title: "Connexion impossible", description: err instanceof Error ? err.message : String(err), variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -48,31 +48,30 @@ const Auth = () => {
 
   return (
     <main className="mx-auto min-h-screen max-w-md px-6 py-10">
-      <SEO title="Login / Sign Up – Java Quest Saga" description="Create an account or sign in to save progress and earn XP." />
-      <h1 className="mb-2 text-3xl font-bold">{mode === "signin" ? "Login" : "Create account"}</h1>
+      <SEO title={`Connexion | ${APP_NAME}`} description="Connecte-toi pour affronter d'autres joueurs et garder ta progression." />
+      <h1 className="mb-2 text-4xl">{mode === "signin" ? "Connexion" : "Créer un compte"}</h1>
       <p className="mb-6 text-sm text-muted-foreground">
-        {mode === "signin" ? "Welcome back!" : "Join to track progress and climb the leaderboard."}
+        {mode === "signin" ? "Reprends le combat là où tu l'as laissé." : "Affronte d'autres joueurs et grimpe au classement."}
       </p>
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label className="mb-1 block text-sm">Email</label>
-          <input className="w-full rounded-md border bg-background px-3 py-2" value={email} onChange={e=>setEmail(e.target.value)} required />
+          <label htmlFor="email" className="mb-1 block text-sm">E-mail</label>
+          <input id="email" type="email" autoComplete="email" className="w-full rounded-md border bg-background px-3 py-2" value={email} onChange={e=>setEmail(e.target.value)} required />
         </div>
         <div>
-          <label className="mb-1 block text-sm">Password</label>
-          <input type="password" className="w-full rounded-md border bg-background px-3 py-2" value={password} onChange={e=>setPassword(e.target.value)} required />
+          <label htmlFor="password" className="mb-1 block text-sm">Mot de passe</label>
+          <input id="password" type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} className="w-full rounded-md border bg-background px-3 py-2" value={password} onChange={e=>setPassword(e.target.value)} required />
         </div>
-        <Button type="submit" variant="hero" className="w-full" disabled={loading}>
-          {loading ? (mode === "signin" ? "Logging in..." : "Signing up...") : (mode === "signin" ? "Login" : "Sign Up")}
-        </Button>
+        <button type="submit" className="btn-attack w-full" disabled={loading}>
+          {loading ? "Un instant…" : mode === "signin" ? "Se connecter" : "Créer le compte"}
+        </button>
         <button
           type="button"
           onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-          className="w-full text-center text-xs text-muted-foreground underline"
+          className="w-full text-center text-sm text-muted-foreground underline"
         >
-          {mode === "signin" ? "New here? Create an account" : "Already have an account? Log in"}
+          {mode === "signin" ? "Pas encore de compte ? En créer un" : "Déjà un compte ? Se connecter"}
         </button>
-        <p className="text-xs text-muted-foreground">Email confirmation may be required depending on your Supabase settings.</p>
       </form>
     </main>
   );
