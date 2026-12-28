@@ -4,7 +4,7 @@ import fs from "fs";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 
-/** Sert l'interpréteur Python (Pyodide) depuis node_modules, sans dépendre d'un CDN. */
+/** Serves the Python interpreter (Pyodide) from node_modules, without relying on a CDN. */
 const pyodide = (): Plugin => {
   const files: Record<string, string> = {
     "pyodide.mjs": "text/javascript",

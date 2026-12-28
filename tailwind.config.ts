@@ -19,7 +19,7 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				display: ['"Germania One"', 'Impact', 'sans-serif'],
+				display: ['"Big Shoulders Display"', 'Impact', 'sans-serif'],
 				sans: ['Barlow', 'system-ui', 'sans-serif'],
 				mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
 			},

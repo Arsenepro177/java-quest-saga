@@ -1,6 +1,7 @@
--- Arène : combats en temps réel, matchmaking par niveau, séries de boucliers.
--- Les tables ne sont modifiables que par les fonctions ci-dessous : un joueur ne
--- peut pas écrire lui-même son niveau, ses trophées ou le résultat d'un combat.
+-- Arena: real-time battles, level-based matchmaking, shield series.
+-- Tables can only be changed through the functions below: players cannot write
+-- their own level, trophies or battle results.
+-- Names shown to players are translated by the arena_english migration.
 
 create table public.arena_players (
   user_id uuid primary key references public.profiles(id) on delete cascade,
@@ -33,7 +34,7 @@ create table public.arena_battles (
   id uuid primary key default gen_random_uuid(),
   challenge_id text not null references public.arena_challenges(id),
   p1 uuid not null references public.arena_players(user_id) on delete cascade,
-  p2 uuid references public.arena_players(user_id) on delete cascade, -- null : ordinateur
+  p2 uuid references public.arena_players(user_id) on delete cascade, -- null: the computer
   p1_level integer not null,
   p2_level integer not null,
   bot_name text,
@@ -43,7 +44,7 @@ create table public.arena_battles (
   started_at timestamptz not null default now(),
   ends_at timestamptz not null,
   finished_at timestamptz,
-  winner smallint, -- 1, 2, ou 0 pour un match nul ; null tant que le combat dure
+  winner smallint, -- 1, 2, or 0 for a draw; null while the battle is running
   p1_reward jsonb,
   p2_reward jsonb
 );
@@ -99,7 +100,7 @@ insert into public.arena_challenges (id, category, tier, seconds, tests) values
   ('cache-lru', 'pro', 4, 600, 4),
   ('droits', 'pro', 4, 600, 5);
 
--- ───────────── Règles (miroir de src/lib/arena/rules.ts) ─────────────
+-- ───────────── Rules (mirror of src/lib/arena/rules.ts) ─────────────
 
 create function public.arena_tier(p_level integer) returns integer
 language sql immutable as $$ select least(4, 1 + (p_level - 1) / 3) $$;
@@ -110,7 +111,7 @@ language sql immutable as $$
   from generate_series(0, least(8, 2 + p_level) - 1) i
 $$;
 
--- ───────────── Fonctions internes ─────────────
+-- ───────────── Internal functions ─────────────
 
 create function public.arena_player() returns public.arena_players
 language plpgsql security definer set search_path = public as $$
@@ -136,7 +137,7 @@ language sql stable security definer set search_path = public as $$
   order by started_at desc limit 1
 $$;
 
--- Un défi parmi les domaines voulus, en évitant ceux que les joueurs viennent de voir.
+-- Picks a challenge in the wanted categories, preferring those the players have seen least.
 create function public.arena_pick(p_cats text[], p_tier integer, p_a uuid, p_b uuid) returns public.arena_challenges
 language sql volatile security definer set search_path = public as $$
   select c.* from arena_challenges c
@@ -185,7 +186,7 @@ begin
   return jsonb_build_object('delta', v_trophies - v_old, 'shield', v_shield, 'levelUp', v_up);
 end $$;
 
--- L'appelant doit déjà détenir le verrou sur la ligne du combat.
+-- The caller must already hold the lock on the battle row.
 create function public.arena_settle(p_battle uuid, p_winner integer) returns void
 language plpgsql security definer set search_path = public as $$
 declare
@@ -198,7 +199,7 @@ declare
 begin
   select * into b from arena_battles where id = p_battle;
   select category into v_cat from arena_challenges where id = b.challenge_id;
-  -- Verrous toujours pris dans le même ordre, pour éviter un interblocage.
+  -- Always lock in the same order, to avoid a deadlock.
   perform 1 from arena_players where user_id in (b.p1, b.p2) order by user_id for no key update;
   r1 := arena_reward(b.p1, v1, v_cat, b.p2 is null);
   if b.p2 is not null then r2 := arena_reward(b.p2, v2, v_cat, false); end if;
@@ -206,14 +207,14 @@ begin
   where id = p_battle;
 end $$;
 
--- Tests déjà réussis par l'ordinateur ; il ne termine qu'à bot_finish_at.
+-- Tests already passed by the computer; it only finishes at bot_finish_at.
 create function public.arena_bot_passed(b public.arena_battles, p_tests integer, p_at timestamptz) returns integer
 language sql immutable as $$
   select case when p_at >= b.bot_finish_at then p_tests else least(p_tests - 1, greatest(0, floor(
     p_tests * extract(epoch from p_at - b.started_at) / extract(epoch from b.bot_finish_at - b.started_at))::int)) end
 $$;
 
--- Verrouille le combat de l'appelant et le clôt si l'ordinateur a fini ou si le temps est écoulé.
+-- Locks the caller's battle and settles it if the computer is done or time is up.
 create function public.arena_lock(p_battle uuid) returns public.arena_battles
 language plpgsql security definer set search_path = public as $$
 declare
@@ -238,7 +239,7 @@ begin
   return b;
 end $$;
 
--- Le combat vu par l'appelant.
+-- The battle as seen by the caller.
 create function public.arena_view(b public.arena_battles) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -268,7 +269,7 @@ begin
   );
 end $$;
 
--- ───────────── API appelée par l'application ─────────────
+-- ───────────── API called by the app ─────────────
 
 create function public.arena_me() returns jsonb
 language plpgsql security definer set search_path = public as $$
@@ -276,7 +277,7 @@ declare
   v arena_players;
   v_late uuid;
 begin
-  -- Clôt les combats abandonnés (onglet fermé), avant de verrouiller la ligne du joueur.
+  -- Settle abandoned battles (closed tab) before locking the player's row.
   for v_late in select id from arena_battles
     where winner is null and ends_at <= now() and (p1 = auth.uid() or p2 = auth.uid()) loop
     perform arena_lock(v_late);
@@ -291,8 +292,8 @@ begin
   );
 end $$;
 
--- À rappeler toutes les 2 s environ : garde la place dans la file et cherche un adversaire.
--- Même niveau d'abord, puis un écart de 1 après 10 s, de 2 après 20 s.
+-- Call about every 2 s: keeps the place in the queue and looks for an opponent.
+-- Same level first, then 1 level apart after 10 s, 2 levels after 20 s.
 create function public.arena_search() returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -304,7 +305,7 @@ declare
   v_cats text[];
   c arena_challenges;
 begin
-  -- Un seul appariement à la fois ; verrou pris avant celui du joueur.
+  -- One pairing at a time; this lock is taken before the player's.
   perform pg_advisory_xact_lock(hashtext('arena_matchmaking'));
   me := arena_player();
   v_battle := arena_active(me.user_id);
@@ -327,7 +328,7 @@ begin
   if v_other is null then return jsonb_build_object('battle', null); end if;
 
   select * into foe from arena_players where user_id = v_other;
-  -- Un domaine utile aux deux joueurs si possible, sinon à celui qui attend depuis le plus longtemps.
+  -- A category useful to both players if possible, otherwise to the one already waiting.
   select array_agg(x) into v_cats from (select unnest(me.remaining) intersect select unnest(foe.remaining)) s(x);
   c := arena_pick(coalesce(v_cats, foe.remaining), arena_tier(least(me.level, foe.level)), me.user_id, foe.user_id);
   insert into arena_battles (challenge_id, p1, p2, p1_level, p2_level, started_at, ends_at)
@@ -352,14 +353,14 @@ declare
   v_start timestamptz := now() + interval '4 seconds';
   v_ratio double precision;
 begin
-  -- Un seul appariement à la fois ; verrou pris avant celui du joueur.
+  -- One pairing at a time; this lock is taken before the player's.
   perform pg_advisory_xact_lock(hashtext('arena_matchmaking'));
   me := arena_player();
   v_battle := arena_active(me.user_id);
   delete from arena_queue where user_id = me.user_id;
   if v_battle is not null then return v_battle; end if;
   c := arena_pick(me.remaining, arena_tier(me.level), me.user_id, null);
-  -- L'ordinateur accélère avec le niveau ; au-delà de 1, il n'a pas fini à temps.
+  -- The computer gets faster with the level; above 1, it does not finish in time.
   v_ratio := greatest(0.35, 0.80 - 0.04 * me.level) + random() * 0.4;
   insert into arena_battles (challenge_id, p1, p1_level, p2_level, bot_name, bot_finish_at, started_at, ends_at)
   values (c.id, me.user_id, me.level, me.level,
@@ -372,8 +373,8 @@ end $$;
 create function public.arena_battle(p_battle uuid) returns jsonb
 language sql security definer set search_path = public as $$ select arena_view(arena_lock(p_battle)) $$;
 
--- Signale le nombre de tests réussis. Le premier à tous les réussir gagne :
--- le verrou sur la ligne départage deux envois simultanés.
+-- Reports the number of tests passed. The first to pass them all wins:
+-- the row lock decides between two simultaneous reports.
 create function public.arena_report(p_battle uuid, p_passed integer) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
@@ -418,7 +419,7 @@ language sql stable security definer set search_path = public as $$
   from arena_players p order by p.trophies desc, p.level desc, p.wins desc limit 50
 $$;
 
--- Seule l'API est appelable ; les fonctions internes ne le sont pas.
+-- Only the API can be called; internal functions cannot.
 do $$
 declare f record;
 begin

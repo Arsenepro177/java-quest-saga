@@ -19,7 +19,7 @@ interface ShieldProps {
   children?: ReactNode;
 }
 
-/** L'écu : porte le niveau, un domaine, ou un combat à gagner. */
+/** The shield: carries a level, a category, or a battle to win. */
 export const Shield = ({ tone = "red", className, children }: ShieldProps) => (
   <span className={cn("relative inline-grid aspect-[5/6] w-10 shrink-0 place-items-center", className)}>
     <svg viewBox="0 0 40 48" className="absolute inset-0 h-full w-full" aria-hidden="true">
@@ -36,11 +36,11 @@ export const Shield = ({ tone = "red", className, children }: ShieldProps) => (
   </span>
 );
 
-/** Barre de progression du niveau : un bouclier par combat précis à gagner. */
+/** Level progress bar: one shield per specific battle to win. */
 export const SeriesBar = ({ progress, labels = false }: { progress: Progress; labels?: boolean }) => {
   const series = seriesForLevel(progress.level);
   const left = [...progress.remaining];
-  // Les combats restants occupent la fin de la barre ; les gagnés, le début.
+  // Won battles fill the start of the bar; remaining ones the end.
   const slots = [...series]
     .reverse()
     .map((category) => {
@@ -55,21 +55,21 @@ export const SeriesBar = ({ progress, labels = false }: { progress: Progress; la
     <div>
       <div
         role="progressbar"
-        aria-label={`Série du niveau ${progress.level}`}
+        aria-label={`Level ${progress.level} series`}
         aria-valuemin={0}
         aria-valuemax={slots.length}
         aria-valuenow={won}
-        aria-valuetext={`${won} combats gagnés sur ${slots.length}`}
+        aria-valuetext={`${won} of ${slots.length} battles won`}
         className="flex flex-wrap gap-1.5"
       >
         {slots.map(({ category, won }, i) => {
           const Icon = CATEGORY_ICON[category];
           return (
-            <span key={i} className="flex flex-col items-center gap-1" title={`${CATEGORY_INFO[category].label} : ${won ? "gagné" : "à gagner"}`}>
+            <span key={i} className="flex flex-col items-center gap-1" title={`${CATEGORY_INFO[category].label}: ${won ? "won" : "to win"}`}>
               <Shield tone={won ? "red" : "empty"} className={labels ? "w-12" : "w-7"}>
                 <Icon className={cn(labels ? "h-5 w-5" : "h-3 w-3", won ? "text-white" : "text-muted-foreground")} aria-hidden="true" />
               </Shield>
-              {labels && <span className="w-16 text-center text-xs leading-tight text-muted-foreground">{CATEGORY_INFO[category].label}</span>}
+              {labels && <span className="w-[4.75rem] text-center text-xs leading-tight text-muted-foreground">{CATEGORY_INFO[category].label}</span>}
             </span>
           );
         })}

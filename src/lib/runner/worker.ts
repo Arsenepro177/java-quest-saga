@@ -1,12 +1,12 @@
 /// <reference lib="webworker" />
 /**
- * Exécute le code du joueur hors du fil principal. Le code tourne dans son propre
- * navigateur ; en cas de boucle infinie, `runner/index.ts` tue ce worker.
+ * Runs the player's code off the main thread, in their own browser.
+ * `runner/index.ts` kills this worker if the code never stops.
  */
 import type { Language } from "@/lib/arena/rules";
 
 export interface RawResult {
-  /** Valeur retournée, passée par JSON. */
+  /** Returned value, after a round trip through JSON. */
   value?: unknown;
   error?: string;
 }
@@ -15,8 +15,8 @@ export type WorkerReply =
   | { type: "ready" }
   | { type: "done"; results: RawResult[]; logs: string[]; fatal?: string };
 
-const NO_SOLUTION = "La fonction `solution` est introuvable. Garde son nom tel quel.";
-const NO_RETURN = "Ta fonction ne retourne rien. Il manque peut-être un `return`.";
+const NO_SOLUTION = "The `solution` function was not found. Keep its name as it is.";
+const NO_RETURN = "Your function returns nothing. A `return` may be missing.";
 const MAX_LOGS = 50;
 
 function runJavaScript(code: string, argsList: unknown[][]) {
@@ -37,7 +37,7 @@ function runJavaScript(code: string, argsList: unknown[][]) {
     try {
       const value = (solution as (...a: unknown[]) => unknown)(...structuredClone(args));
       if (value === undefined) return { error: NO_RETURN };
-      // NaN et Infinity deviendraient `null` en JSON et passeraient pour une réponse valide.
+      // NaN and Infinity would become `null` in JSON and could pass for a valid answer.
       const json = JSON.stringify(value, (_, v) => (typeof v === "number" && !Number.isFinite(v) ? String(v) : v));
       return { value: json === undefined ? String(value) : JSON.parse(json) };
     } catch (e) {
@@ -52,10 +52,10 @@ import json, sys, traceback
 
 def _message(e):
     if isinstance(e, SyntaxError):
-        return f"{type(e).__name__} ligne {e.lineno} : {e.msg}"
-    lignes = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == "solution.py"]
-    lieu = f" ligne {lignes[-1]}" if lignes else ""
-    return f"{type(e).__name__}{lieu} : {e}"
+        return f"{type(e).__name__} on line {e.lineno}: {e.msg}"
+    lines = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == "solution.py"]
+    where = f" on line {lines[-1]}" if lines else ""
+    return f"{type(e).__name__}{where}: {e}"
 
 def _run(code, args_json):
     ns = {"__name__": "solution"}
@@ -115,6 +115,6 @@ self.onmessage = async ({ data }: MessageEvent<WorkerRequest>) => {
     });
   } catch (e) {
     python = undefined;
-    reply({ type: "done", results: [], logs: [], fatal: `Python n'a pas pu démarrer : ${e}` });
+    reply({ type: "done", results: [], logs: [], fatal: `Python could not start: ${e}` });
   }
 };

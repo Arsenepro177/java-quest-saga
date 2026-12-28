@@ -15,7 +15,7 @@
     "@codemirror/lang-javascript": "^6.2.5",
     "@codemirror/lang-python": "^6.2.1",
     "@fontsource/barlow": "^6.0.1",
-    "@fontsource/germania-one": "^6.0.0",
+    "@fontsource/big-shoulders-display": "^6.0.1",
     "@fontsource/jetbrains-mono": "^6.0.1",
     "@hookform/resolvers": "^3.10.0",
     "@lezer/highlight": "^1.2.5",

@@ -3,11 +3,12 @@ import { SEO } from "@/components/SEO";
 import { APP_NAME } from "@/lib/arena/rules";
 
 const NotFound = () => (
-  <main className="grid min-h-[70vh] place-items-center px-4 text-center">
-    <SEO title={`Page introuvable | ${APP_NAME}`} />
+  <main id="main" className="grid min-h-[70vh] place-items-center px-4 text-center">
+    <SEO title={`Page not found | ${APP_NAME}`} />
     <div>
-      <h1 className="text-4xl">Cette page n'existe pas</h1>
-      <Link to="/" className="btn-attack mt-6">Retour au camp</Link>
+      <h1 className="text-4xl">This page does not exist</h1>
+      <p className="mt-2 text-muted-foreground">The link may be old or mistyped.</p>
+      <Link to="/" className="btn-attack mt-6">Back to home</Link>
     </div>
   </main>
 );

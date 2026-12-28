@@ -8,18 +8,18 @@ import { lessonKey, useTraining } from "@/hooks/use-training";
 import { APP_NAME, LANGUAGE_LABEL, TIER_LABEL, type Tier } from "@/lib/arena/rules";
 import { training } from "@/lib/training";
 
-const Formations = () => {
+const Learn = () => {
   const [language, setLanguage] = useLanguage();
   const { done, isUnlocked } = useTraining();
   const count = training.filter((l) => done.has(lessonKey(language, l.id))).length;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
-      <SEO title={`Formations | ${APP_NAME}`} description="Seize leçons pratiques en JavaScript et en Python, du débutant au professionnel." />
+    <main id="main" className="mx-auto max-w-4xl px-4 py-10">
+      <SEO title={`Training | ${APP_NAME}`} description="Sixteen hands-on lessons in JavaScript and Python, from beginner to professional." />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-4xl">Formations</h1>
-          <p className="mt-1 text-muted-foreground">{count} leçon{count > 1 ? "s" : ""} terminée{count > 1 ? "s" : ""} sur {training.length} en {LANGUAGE_LABEL[language]}</p>
+          <h1 className="text-4xl">Training</h1>
+          <p className="mt-1 text-muted-foreground">{count} of {training.length} {LANGUAGE_LABEL[language]} lessons completed</p>
         </div>
         <LanguagePicker value={language} onChange={setLanguage} />
       </div>
@@ -34,7 +34,7 @@ const Formations = () => {
               </Shield>
               <div>
                 <h2 className="text-2xl">{TIER_LABEL[tier]}</h2>
-                {!open && <p className="text-sm text-muted-foreground">Termine le palier {TIER_LABEL[(tier - 1) as Tier].toLowerCase()} pour l'ouvrir</p>}
+                {!open && <p className="text-sm text-muted-foreground">Complete the {TIER_LABEL[(tier - 1) as Tier].toLowerCase()} tier to unlock</p>}
               </div>
             </div>
             <ul className="mt-4 divide-y rounded-md border bg-card">
@@ -43,13 +43,13 @@ const Formations = () => {
                 const row = (
                   <>
                     <span>{l.title}</span>
-                    {finished && <span className="flex items-center gap-1 text-sm text-win"><Check className="h-4 w-4" aria-hidden="true" /> Terminée</span>}
+                    {finished && <span className="flex items-center gap-1 text-sm text-win"><Check className="h-4 w-4" aria-hidden="true" /> Completed</span>}
                   </>
                 );
                 return (
                   <li key={l.id}>
                     {open ? (
-                      <Link to={`/formation/${language}/${l.id}`} className="flex items-center justify-between gap-4 px-4 py-3.5 font-medium outline-none hover:bg-accent focus-visible:bg-accent">{row}</Link>
+                      <Link to={`/learn/${language}/${l.id}`} className="flex items-center justify-between gap-4 px-4 py-3.5 font-medium outline-none hover:bg-accent focus-visible:bg-accent">{row}</Link>
                     ) : (
                       <span className="flex items-center justify-between gap-4 px-4 py-3.5 text-muted-foreground">{row}</span>
                     )}
@@ -62,10 +62,10 @@ const Formations = () => {
       })}
 
       <p className="mt-10 text-sm text-muted-foreground">
-        Les anciens cours de Java restent disponibles dans les <Link to="/archives" className="underline underline-offset-4 hover:text-foreground">archives</Link>.
+        The original Java lessons are still available in the <Link to="/archive" className="underline underline-offset-4 hover:text-foreground">archive</Link>.
       </p>
     </main>
   );
 };
 
-export default Formations;
+export default Learn;
