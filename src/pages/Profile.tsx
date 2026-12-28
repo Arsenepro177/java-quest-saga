@@ -15,7 +15,7 @@ import { APP_NAME, LANGUAGE_LABEL, leagueFor, type Language } from "@/lib/arena/
 import { training } from "@/lib/training";
 import { cn } from "@/lib/utils";
 
-const OUTCOME = { win: ["Victoire", "text-win"], loss: ["Défaite", "text-ember"], draw: ["Nul", "text-muted-foreground"] } as const;
+const OUTCOME = { win: ["Victory", "text-win"], loss: ["Defeat", "text-ember"], draw: ["Draw", "text-muted-foreground"] } as const;
 
 const Profile = () => {
   const { user } = useAuth();
@@ -28,7 +28,7 @@ const Profile = () => {
     if (mode !== "loading") void backend.history().then(setHistory).catch(() => setHistory([]));
   }, [backend, mode]);
 
-  if (!me) return <main className="grid min-h-[60vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-ember" aria-label="Chargement" /></main>;
+  if (!me) return <main id="main" className="grid min-h-[60vh] place-items-center"><Loader2 className="h-8 w-8 animate-spin text-ember" aria-label="Loading" /></main>;
 
   const rename = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,50 +36,50 @@ const Profile = () => {
     if (!user || !username) return;
     const { error } = await supabase.from("profiles").upsert({ id: user.id, username });
     if (error) {
-      toast({ title: error.code === "23505" ? "Ce nom est déjà pris." : `Nom non enregistré : ${error.message}`, variant: "destructive" });
+      toast({ title: error.code === "23505" ? "This name is already taken." : `Name not saved: ${error.message}`, variant: "destructive" });
       return;
     }
-    toast({ title: "Nom de guerre enregistré." });
+    toast({ title: "Warrior name saved." });
     setName(null);
     void refresh();
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10">
-      <SEO title={`Donjon | ${APP_NAME}`} description="Ton niveau, ta série et tes derniers combats." />
+    <main id="main" className="mx-auto max-w-4xl px-4 py-10">
+      <SEO title={`Profile | ${APP_NAME}`} description="Your level, your series and your latest battles." />
       <header className="flex flex-wrap items-center gap-6">
         <Shield className="w-24"><span className="text-5xl text-white">{me.level}</span></Shield>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-4xl">{me.name}</h1>
-          <p className="text-muted-foreground">{leagueFor(me.trophies).label}, <span className="text-trophy">{me.trophies} trophées</span></p>
-          <p className="text-muted-foreground">Victoires : {me.wins}, défaites : {me.losses}, nuls : {me.draws}</p>
+          <p className="text-muted-foreground">{leagueFor(me.trophies).label}, <span className="text-trophy">{me.trophies} trophies</span></p>
+          <p className="text-muted-foreground">Wins: {me.wins}, losses: {me.losses}, draws: {me.draws}</p>
         </div>
-        {mode === "guest" && <Link to="/auth" className="btn-attack">Créer un compte</Link>}
+        {mode === "guest" && <Link to="/signup" className="btn-attack w-full sm:w-auto">Create an account</Link>}
       </header>
 
       {mode === "online" && (
         <form onSubmit={rename} className="mt-6 flex max-w-md items-end gap-3">
           <label className="flex-1 text-sm">
-            <span className="mb-1 block text-muted-foreground">Nom de guerre</span>
+            <span className="mb-1 block text-muted-foreground">Warrior name</span>
             <Input value={name ?? ""} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder={me.name} />
           </label>
-          <button type="submit" disabled={!name?.trim()} className="h-10 rounded-md border px-4 font-medium hover:bg-accent disabled:opacity-50">Enregistrer</button>
+          <button type="submit" disabled={!name?.trim()} className="h-10 rounded-md border px-4 font-medium hover:bg-accent disabled:opacity-50">Save</button>
         </form>
       )}
 
       <section className="mt-12">
-        <h2 className="mb-4 text-2xl">Série du niveau {me.level}</h2>
+        <h2 className="mb-4 text-2xl">Level {me.level} series</h2>
         <SeriesBar progress={me} labels />
       </section>
 
       <section className="mt-12">
-        <h2 className="mb-4 text-2xl">Formations</h2>
+        <h2 className="mb-4 text-2xl">Training</h2>
         <div className="grid gap-6 sm:grid-cols-2">
           {(Object.keys(LANGUAGE_LABEL) as Language[]).map((l) => {
             const n = training.filter((x) => done.has(`${l}:${x.id}`)).length;
             return (
               <div key={l}>
-                <p className="flex justify-between"><span>{LANGUAGE_LABEL[l]}</span><span className="text-muted-foreground">{n} sur {training.length}</span></p>
+                <p className="flex justify-between"><span>{LANGUAGE_LABEL[l]}</span><span className="text-muted-foreground">{n} of {training.length}</span></p>
                 <div className="mt-2 h-2 overflow-hidden rounded-sm bg-secondary"><div className="h-full bg-primary" style={{ width: `${(n / training.length) * 100}%` }} /></div>
               </div>
             );
@@ -88,9 +88,9 @@ const Profile = () => {
       </section>
 
       <section className="mt-12">
-        <h2 className="mb-4 text-2xl">Derniers combats</h2>
+        <h2 className="mb-4 text-2xl">Latest battles</h2>
         {history.length === 0 ? (
-          <p className="text-muted-foreground">Aucun combat pour l'instant. <Link to="/arena" className="text-ember underline underline-offset-4">Entrer dans l'arène</Link></p>
+          <p className="text-muted-foreground">No battles yet. <Link to="/arena" className="text-ember underline underline-offset-4">Enter the arena</Link></p>
         ) : (
           <ul className="divide-y rounded-md border bg-card">
             {history.map((b) => {
@@ -99,7 +99,7 @@ const Profile = () => {
               return (
                 <li key={b.id} className="flex items-center gap-4 px-4 py-3">
                   <span className={cn("w-16 shrink-0 font-display text-lg", color)}>{label}</span>
-                  <span className="min-w-0 flex-1"><span className="block truncate">{b.opponent.name}, niv. {b.opponent.level}</span><span className="block truncate text-sm text-muted-foreground">{challengeById(b.challengeId)?.title}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block truncate">{b.opponent.name}, lv. {b.opponent.level}</span><span className="block truncate text-sm text-muted-foreground">{challengeById(b.challengeId)?.title}</span></span>
                   <span className="font-display text-lg text-trophy">{delta > 0 ? "+" : ""}{delta}</span>
                 </li>
               );

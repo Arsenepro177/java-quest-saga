@@ -15,7 +15,7 @@ const load = (userId?: string): string[] => {
   }
 };
 
-/** Leçons terminées : gardées sur l'appareil, et sur le compte si le joueur est connecté. */
+/** Completed lessons: kept on the device, and on the account when signed in. */
 export function useTraining() {
   const { user } = useAuth();
   const userId = user?.id;
@@ -47,12 +47,12 @@ export function useTraining() {
       const { error } = await supabase
         .from("lesson_progress")
         .upsert({ user_id: userId, lesson_id: key, status: "completed", completed_at: new Date().toISOString() }, { onConflict: "user_id,lesson_id" });
-      if (error) console.error("Leçon non enregistrée sur le compte :", error.message);
+      if (error) console.error("Lesson not saved to the account:", error.message);
     },
     [userId],
   );
 
-  /** Un palier s'ouvre quand toutes les leçons du palier précédent sont terminées. */
+  /** A tier opens once every lesson of the previous tier is completed. */
   const isUnlocked = useCallback(
     (language: Language, tier: Tier) =>
       training.every((l) => l.tier >= tier || done.has(lessonKey(language, l.id))),

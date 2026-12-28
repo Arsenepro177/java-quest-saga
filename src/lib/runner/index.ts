@@ -11,7 +11,7 @@ export interface RunReport {
   results: TestResult[];
   passed: number;
   logs: string[];
-  /** Erreur qui empêche tout test : syntaxe, boucle infinie, fonction absente. */
+  /** Error that prevents any test from running: syntax, infinite loop, missing function. */
   fatal?: string;
 }
 
@@ -49,12 +49,12 @@ function execute(language: Language, code: string, argsList: unknown[][]) {
       delete workers[language];
       finish({ type: "done", results: [], logs: [], fatal });
     };
-    timer = window.setTimeout(() => kill("Python met trop de temps à charger. Vérifie ta connexion et réessaie."), LOAD_TIMEOUT_MS);
-    worker.onerror = (e) => kill(e.message || "L'exécution a échoué.");
+    timer = window.setTimeout(() => kill("Python is taking too long to load. Check your connection and try again."), LOAD_TIMEOUT_MS);
+    worker.onerror = (e) => kill(e.message || "Your code could not run.");
     worker.onmessage = ({ data }: MessageEvent<WorkerReply>) => {
       if (data.type === "done") return finish(data);
       clearTimeout(timer);
-      timer = window.setTimeout(() => kill("Temps dépassé (5 s). Une boucle ne s'arrête peut-être jamais."), RUN_TIMEOUT_MS);
+      timer = window.setTimeout(() => kill("Time limit reached (5 s). One of your loops may never stop."), RUN_TIMEOUT_MS);
     };
     worker.postMessage({
       language,
@@ -65,10 +65,10 @@ function execute(language: Language, code: string, argsList: unknown[][]) {
   });
 }
 
-// Un worker ne traite qu'une exécution à la fois.
+// A worker handles one run at a time.
 let queue: Promise<unknown> = Promise.resolve();
 
-/** Charge Python à l'avance pour que le premier essai soit immédiat. */
+/** Loads Python ahead of time so the first run is quick. */
 export const warmUp = (language: Language) => {
   if (language === "python" && !workers.python) queue = queue.then(() => execute("python", "", []));
 };
@@ -89,5 +89,5 @@ export function runExercise(language: Language, code: string, exercise: Exercise
 
 export const starterCode = (language: Language, params: string[]) =>
   language === "python"
-    ? `def solution(${params.join(", ")}):\n    # Ton code ici\n    pass\n`
-    : `function solution(${params.join(", ")}) {\n  // Ton code ici\n}\n`;
+    ? `def solution(${params.join(", ")}):\n    # Your code here\n    pass\n`
+    : `function solution(${params.join(", ")}) {\n  // Your code here\n}\n`;

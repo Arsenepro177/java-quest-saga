@@ -8,14 +8,14 @@ export interface Me extends Progress {
   activeBattle: string | null;
 }
 
-/** Un combat vu par le joueur courant. Les dates sont en millisecondes. */
+/** A battle as seen by the current player. Dates are in milliseconds. */
 export interface BattleView {
   id: string;
   challengeId: string;
   isBot: boolean;
   startedAt: number;
   endsAt: number;
-  /** Horloge de l'arbitre, pour corriger celle de l'appareil. */
+  /** The referee's clock, used to correct the device's. */
   now: number;
   myPassed: number;
   opponentPassed: number;
@@ -34,7 +34,7 @@ export interface RankRow {
 
 export interface ArenaBackend {
   me(): Promise<Me>;
-  /** À rappeler régulièrement : retourne l'identifiant du combat une fois l'adversaire trouvé. */
+  /** Call repeatedly: returns the battle id once an opponent is found. */
   search(): Promise<string | null>;
   leave(): Promise<void>;
   startBot(): Promise<string>;
@@ -44,7 +44,7 @@ export interface ArenaBackend {
   history(): Promise<BattleView[]>;
 }
 
-/** La migration `arena` n'est pas encore appliquée sur le projet Supabase. */
+/** The `arena` migration has not been applied to the Supabase project yet. */
 export class ArenaNotInstalled extends Error {}
 
 type Rpc = (
@@ -59,7 +59,7 @@ async function rpc<T>(name: string, args?: Record<string, unknown>): Promise<T> 
   return data as T;
 }
 
-/** Arbitrage par la base de données : combats entre joueurs et progression officielle. */
+/** Refereed by the database: battles between players and official progress. */
 export const onlineBackend: ArenaBackend = {
   me: () => rpc("arena_me"),
   search: async () => (await rpc<{ battle: string | null }>("arena_search")).battle,
@@ -73,7 +73,7 @@ export const onlineBackend: ArenaBackend = {
 
 export const fetchRanking = () => rpc<RankRow[]>("arena_ranking");
 
-// ───────────── Invités : tout reste dans ce navigateur, contre l'ordinateur ─────────────
+// ───────────── Guests: everything stays in this browser, against the computer ─────────────
 
 interface LocalBattle extends BattleView {
   botFinishAt: number;
@@ -84,7 +84,7 @@ interface LocalState {
 }
 
 const STORAGE_KEY = "arena-guest";
-const BOT_NAMES = ["Golem Nul", "Le Segfaulteur", "Ogre Binaire", "Baron Kernel", "Dame Récursion"];
+const BOT_NAMES = ["Null Golem", "The Segfaulter", "Binary Ogre", "Baron Kernel", "Lady Recursion"];
 const pickOne = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 
 const load = (): LocalState => {
@@ -92,7 +92,7 @@ const load = (): LocalState => {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
     if (saved) return saved;
   } catch {
-    // Sauvegarde illisible : on repart de zéro.
+    // Unreadable save: start over.
   }
   return { progress: newProgress(), battles: [] };
 };
@@ -105,7 +105,7 @@ function settle(s: LocalState, b: LocalBattle, outcome: Outcome) {
   b.reward = reward;
 }
 
-/** Fait avancer l'ordinateur et clôt le combat s'il a fini ou si le temps est écoulé. */
+/** Moves the computer forward and settles the battle if it is done or time is up. */
 function advance(s: LocalState, b: LocalBattle) {
   b.now = Date.now();
   if (b.outcome) return;
@@ -121,11 +121,11 @@ function advance(s: LocalState, b: LocalBattle) {
     settle(s, b, b.myPassed > b.opponentPassed ? "win" : b.myPassed < b.opponentPassed ? "loss" : "draw");
 }
 
-/** Lit l'état, avance le combat, applique `change`, puis sauvegarde. */
+/** Reads the state, advances the battle, applies `change`, then saves. */
 function withBattle(id: string, change?: (s: LocalState, b: LocalBattle) => void): BattleView {
   const s = load();
   const b = s.battles.find((x) => x.id === id);
-  if (!b) throw new Error("Combat introuvable");
+  if (!b) throw new Error("Battle not found");
   advance(s, b);
   if (!b.outcome) change?.(s, b);
   save(s);
@@ -137,7 +137,7 @@ export const guestBackend: ArenaBackend = {
     const s = load();
     s.battles.forEach((b) => advance(s, b));
     save(s);
-    return { ...s.progress, name: "Invité", online: 0, activeBattle: s.battles.find((b) => !b.outcome)?.id ?? null };
+    return { ...s.progress, name: "Guest", online: 0, activeBattle: s.battles.find((b) => !b.outcome)?.id ?? null };
   },
   search: async () => null,
   leave: async () => undefined,

@@ -2,7 +2,7 @@ import { createContext, useContext } from "react";
 import type { ArenaBackend, Me } from "@/lib/arena/backend";
 
 export interface ArenaState {
-  /** `guest` : non connecté. `offline` : connecté, mais l'arène n'est pas installée côté serveur. */
+  /** `guest`: signed out. `offline`: signed in, but the arena is not installed on the server. */
   mode: "loading" | "guest" | "online" | "offline";
   me: Me | null;
   error: string | null;
@@ -14,6 +14,6 @@ export const ArenaContext = createContext<ArenaState | null>(null);
 
 export const useArena = () => {
   const v = useContext(ArenaContext);
-  if (!v) throw new Error("useArena doit être utilisé dans <ArenaProvider>");
+  if (!v) throw new Error("useArena must be used inside <ArenaProvider>");
   return v;
 };

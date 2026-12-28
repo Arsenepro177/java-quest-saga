@@ -38,7 +38,7 @@ export const ArenaProvider = ({ children }: { children: ReactNode }) => {
     setMode("loading");
     setMe(null);
     void refresh();
-    // Sert aussi de signal de présence : c'est ainsi que les autres joueurs te voient connecté.
+    // Also acts as a presence signal: this is how other players see you online.
     const timer = setInterval(() => document.visibilityState === "visible" && void refresh(), PRESENCE_MS);
     return () => clearInterval(timer);
   }, [refresh]);

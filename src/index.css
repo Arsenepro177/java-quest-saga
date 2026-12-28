@@ -1,4 +1,4 @@
-@import "@fontsource/germania-one/400.css";
+@import "@fontsource/big-shoulders-display/800.css";
 @import "@fontsource/barlow/400.css";
 @import "@fontsource/barlow/500.css";
 @import "@fontsource/barlow/700.css";
@@ -13,7 +13,7 @@ All colors MUST be HSL.
 */
 
 @layer base {
-  /* Un seul thème : pierre noire, rouge sang, acier. */
+  /* A single theme: black stone, blood red, steel. */
   :root {
     color-scheme: dark;
     --background: 350 14% 5%;
@@ -51,8 +51,8 @@ All colors MUST be HSL.
 
     --brand: 356 78% 46%;
     --brand-2: 350 80% 34%;
-    --brand-accent: 40 70% 62%; /* trophées */
-    --ember: 12 90% 60%; /* braise : texte rouge lisible sur noir */
+    --brand-accent: 40 70% 62%; /* trophies */
+    --ember: 12 90% 60%; /* red text that stays readable on black */
     --steel: 215 8% 62%;
     --win: 150 45% 52%;
     --game-bg: 350 14% 5%;
@@ -74,7 +74,7 @@ All colors MUST be HSL.
   }
   h1,
   h2 {
-    @apply font-display font-normal tracking-wide;
+    @apply font-display;
     text-wrap: balance;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -143,9 +143,9 @@ All colors MUST be HSL.
     background: linear-gradient(90deg, hsl(var(--brand-accent)), hsl(var(--brand)));
     box-shadow: 0 0 10px hsl(var(--brand-accent) / 0.5);
   }
-  /* Bouton de combat : relief épais qui s'enfonce, comme une plaque d'armure. */
+  /* Battle button: thick relief that sinks in, like an armor plate. */
   .btn-attack {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-display text-xl tracking-wide;
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-display text-xl;
     background: linear-gradient(180deg, hsl(356 78% 50%), hsl(354 80% 36%));
     color: hsl(var(--primary-foreground));
     border: 1px solid hsl(356 80% 62%);

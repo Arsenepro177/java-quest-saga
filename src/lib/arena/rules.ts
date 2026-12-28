@@ -1,6 +1,6 @@
 /**
- * Règles du jeu. Miroir exact des fonctions SQL `arena_*` de la migration :
- * tests/content.test.ts vérifie que le catalogue des deux côtés est identique.
+ * Game rules. Exact mirror of the `arena_*` SQL functions in the migrations;
+ * tests/content.test.ts checks that both sides share the same catalogue.
  */
 export const APP_NAME = "Clash of Devs";
 
@@ -11,18 +11,18 @@ export type Language = "javascript" | "python";
 export const CATEGORIES: Category[] = ["bases", "algo", "data", "api", "pro"];
 
 export const CATEGORY_INFO: Record<Category, { label: string; description: string }> = {
-  bases: { label: "Bases", description: "Conditions, boucles, chaînes, listes" },
-  algo: { label: "Algorithmes", description: "Recherche, parcours, optimisation" },
-  data: { label: "Données & SI", description: "Jointures, agrégations, transactions" },
-  api: { label: "API", description: "HTTP, routes, validation, résilience" },
-  pro: { label: "Standards pro", description: "Sécurité, versions, journaux, droits" },
+  bases: { label: "Fundamentals", description: "Conditions, loops, text and lists" },
+  algo: { label: "Algorithms", description: "Searching, traversal and optimization" },
+  data: { label: "Data systems", description: "Joins, aggregation and transactions" },
+  api: { label: "APIs", description: "HTTP, routing, validation and retries" },
+  pro: { label: "Pro standards", description: "Security, versioning, logs and access" },
 };
 
 export const TIER_LABEL: Record<Tier, string> = {
-  1: "Débutant",
-  2: "Intermédiaire",
-  3: "Avancé",
-  4: "Professionnel",
+  1: "Beginner",
+  2: "Intermediate",
+  3: "Advanced",
+  4: "Professional",
 };
 
 export const LANGUAGE_LABEL: Record<Language, string> = {
@@ -30,13 +30,13 @@ export const LANGUAGE_LABEL: Record<Language, string> = {
   python: "Python",
 };
 
-/** Durée d'un combat, en secondes, selon la difficulté. */
+/** Length of a battle in seconds, by difficulty. */
 export const TIER_SECONDS: Record<Tier, number> = { 1: 240, 2: 360, 3: 480, 4: 600 };
 
 export const tierForLevel = (level: number): Tier =>
   Math.min(4, 1 + Math.floor((level - 1) / 3)) as Tier;
 
-/** Les combats précis à remporter pour franchir un niveau : un bouclier par combat. */
+/** The specific battles to win in order to level up: one shield per battle. */
 export const seriesForLevel = (level: number): Category[] =>
   Array.from({ length: Math.min(8, 2 + level) }, (_, i) => CATEGORIES[(i + level - 1) % 5]);
 
@@ -49,11 +49,11 @@ export const trophyDelta = (outcome: Outcome, isBot: boolean) => {
 };
 
 export const LEAGUES = [
-  { min: 0, label: "Bouclier de bois" },
-  { min: 100, label: "Bouclier de fer" },
-  { min: 300, label: "Bouclier d'acier" },
-  { min: 700, label: "Bouclier de rubis" },
-  { min: 1500, label: "Bouclier d'obsidienne" },
+  { min: 0, label: "Wooden Shield" },
+  { min: 100, label: "Iron Shield" },
+  { min: 300, label: "Steel Shield" },
+  { min: 700, label: "Ruby Shield" },
+  { min: 1500, label: "Obsidian Shield" },
 ];
 
 export const leagueFor = (trophies: number) =>
@@ -62,7 +62,7 @@ export const leagueFor = (trophies: number) =>
 export interface Progress {
   level: number;
   trophies: number;
-  /** Domaines des combats encore à gagner à ce niveau. */
+  /** Categories of the battles still to win at this level. */
   remaining: Category[];
   wins: number;
   losses: number;

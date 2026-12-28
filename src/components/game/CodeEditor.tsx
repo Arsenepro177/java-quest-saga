@@ -33,14 +33,14 @@ interface Props {
   language: Language;
   value: string;
   onChange: (v: string) => void;
-  /** Ctrl/Cmd + Entrée */
+  /** Ctrl/Cmd + Enter */
   onRun: () => void;
   readOnly?: boolean;
 }
 
 export const CodeEditor = ({ language, value, onChange, onRun, readOnly }: Props) => {
   const extensions = useMemo(
-    () => [language === "python" ? python() : javascript(), EditorView.lineWrapping, EditorView.contentAttributes.of({ "aria-label": "Éditeur de code" })],
+    () => [language === "python" ? python() : javascript(), EditorView.lineWrapping, EditorView.contentAttributes.of({ "aria-label": "Code editor" })],
     [language],
   );
   return (

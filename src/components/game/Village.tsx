@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-/** Le camp en vue isométrique. Chaque bâtiment ouvre une partie du jeu et le donjon grandit avec le niveau. */
+/** The base in isometric view. Each building opens a part of the game, and the keep grows with the level. */
 const U = 34;
 const at = (x: number, y: number, z = 0): [number, number] => [(x - y) * U * 0.87, (x + y) * U * 0.5 - z * U];
 const poly = (...pts: [number, number][]) => pts.map((p) => p.map((n) => n.toFixed(1)).join()).join(" ");
@@ -21,7 +21,7 @@ const Box = ({ x, y, z = 0, w, d, h, c = STONE }: BoxProps) => (
   </g>
 );
 
-/** Toit pointu. */
+/** Pointed roof. */
 const Spire = ({ x, y, z, w, h }: { x: number; y: number; z: number; w: number; h: number }) => {
   const tip = at(x + w / 2, y + w / 2, z + h);
   return (
@@ -47,7 +47,7 @@ const Crenels = ({ x, y, z, w, d, c }: { x: number; y: number; z: number; w: num
 
 const Fire = ({ p: [x, y], r = 26 }: { p: [number, number]; r?: number }) => (
   <g>
-    <circle cx={x} cy={y} r={r} fill="url(#lueur)" />
+    <circle cx={x} cy={y} r={r} fill="url(#glow)" />
     <path d={`M${x} ${y - 9}c5 5 5 8 4 10a4.5 4.5 0 0 1-8 0c-1-3 2-4 4-10Z`} fill="#ff8a4a" />
   </g>
 );
@@ -63,7 +63,7 @@ const Building = ({ to, label, children }: { to: string; label: string; children
   <Link to={to} aria-label={label} className="outline-none transition-[filter] duration-150 hover:brightness-150 focus-visible:brightness-150">{children}</Link>
 );
 
-/** Dessinée après tout le reste, pour rester lisible devant les remparts. */
+/** Drawn after everything else, to stay readable in front of the ramparts. */
 const Label = ({ p: [x, y], children }: { p: [number, number]; children: string }) => {
   const width = children.length * 10.5 + 26;
   return (
@@ -74,7 +74,7 @@ const Label = ({ p: [x, y], children }: { p: [number, number]; children: string 
   );
 };
 
-/** Rempart le long d'un axe, avec créneaux. */
+/** Rampart along one axis, with crenels. */
 const Wall = ({ x, y, w, d, h }: { x: number; y: number; w: number; d: number; h: number }) => (
   <g>
     <Box x={x} y={y} w={w} d={d} h={h} c={DARK} />
@@ -98,21 +98,21 @@ export const Village = ({ level, className }: { level: number; className?: strin
   const roofs = level >= 4;
   const [ax, ay] = at(7.2, 7.2);
   return (
-    <svg viewBox="-312 -112 624 500" className={className} role="group" aria-label={`Ton camp, niveau ${level}`}>
+    <svg viewBox="-312 -112 624 500" className={className} role="group" aria-label={`Your base, level ${level}`}>
       <defs>
-        <radialGradient id="lueur">
+        <radialGradient id="glow">
           <stop offset="0" stopColor="#ff6a35" stopOpacity="0.55" />
           <stop offset="1" stopColor="#ff6a35" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id="sol" cx="0.5" cy="0.45" r="0.6">
+        <radialGradient id="ground" cx="0.5" cy="0.45" r="0.6">
           <stop offset="0" stopColor="#3b2225" />
           <stop offset="1" stopColor="#1b1314" />
         </radialGradient>
       </defs>
 
       <polygon points={poly(at(-0.2, 10.2, -0.5), at(10.2, 10.2, -0.5), at(10.2, -0.2, -0.5), at(10.2, -0.2), at(-0.2, 10.2))} fill="#0b0708" />
-      <polygon points={poly(at(-0.2, -0.2), at(10.2, -0.2), at(10.2, 10.2), at(-0.2, 10.2))} fill="url(#sol)" />
-      {/* Chemins */}
+      <polygon points={poly(at(-0.2, -0.2), at(10.2, -0.2), at(10.2, 10.2), at(-0.2, 10.2))} fill="url(#ground)" />
+      {/* Paths */}
       <polygon points={poly(at(4.7, 6), at(5.7, 6), at(5.7, 10), at(4.7, 10))} fill="#4a3032" opacity="0.6" />
       <polygon points={poly(at(3, 7.2), at(8, 7.2), at(8, 7.9), at(3, 7.9))} fill="#4a3032" opacity="0.6" />
 
@@ -120,14 +120,14 @@ export const Village = ({ level, className }: { level: number; className?: strin
       <Wall x={0.1} y={0.5} w={0.3} d={9} h={wall} />
       <Tower x={0} y={0} h={wall + 0.7} roof={roofs} />
 
-      <Building to="/leaderboard" label="Classement">
+      <Building to="/leaderboard" label="Ranking">
         <Box x={7} y={1.2} w={1.4} d={1.4} h={2.3} />
         <Crenels x={6.9} y={1.1} z={2.3} w={1.6} d={1.6} />
         <Spire x={7.15} y={1.35} z={2.4} w={1.1} h={1.5} />
         <Emblem p={at(8.4, 1.9, 1.35)} s={0.6} />
       </Building>
 
-      <Building to="/profile" label={`Donjon niv. ${level}`}>
+      <Building to="/profile" label={`Keep lv. ${level}`}>
         <Box x={3.4} y={3.4} w={2.4} d={2.4} h={keep} />
         <Crenels x={3.4} y={3.4} z={keep} w={2.4} d={2.4} />
         <Box x={4} y={4} z={keep} w={1.2} d={1.2} h={1} />
@@ -138,17 +138,17 @@ export const Village = ({ level, className }: { level: number; className?: strin
         <Fire p={at(5.8, 3.7, keep * 0.45)} />
       </Building>
 
-      <Building to="/formations" label="Formations">
+      <Building to="/learn" label="Training">
         <Box x={1.2} y={6.2} w={2.6} d={1.7} h={1.05} />
-        {/* Toit à deux pans */}
+        {/* Gable roof */}
         <polygon points={poly(at(1.05, 8.05, 1), at(3.95, 8.05, 1), at(3.95, 7.05, 2.1), at(1.05, 7.05, 2.1))} fill={RED.left} />
         <polygon points={poly(at(3.95, 8.05, 1), at(3.95, 6.05, 1), at(3.95, 7.05, 2.1))} fill={RED.right} />
         <polygon points={poly(at(2.1, 7.9), at(2.8, 7.9), at(2.8, 7.9, 0.75), at(2.1, 7.9, 0.75))} fill="#0d0809" />
         <Fire p={at(3.3, 7.9, 0.5)} r={20} />
       </Building>
 
-      <Building to="/arena" label="Arène">
-        {/* Colisée */}
+      <Building to="/arena" label="Arena">
+        {/* Colosseum */}
         <path d={`M${ax - 78} ${ay - 30}v30a78 45 0 0 0 156 0v-30Z`} fill={STONE.left} />
         <path d={`M${ax} ${ay + 45}a78 45 0 0 0 78 -45v-30h-78Z`} fill={STONE.right} />
         {[-60, -36, -12, 12, 36, 60].map((dx) => {
@@ -170,10 +170,10 @@ export const Village = ({ level, className }: { level: number; className?: strin
       <Wall x={6} y={9.6} w={3.4} d={0.3} h={wall} />
       <Tower x={9.1} y={9.1} h={wall + 0.7} roof={false} />
 
-      <Label p={at(8.1, 2.7)}>Classement</Label>
-      <Label p={at(2.6, 8.2)}>Formations</Label>
-      <Label p={[0, 158]}>{`Donjon niv. ${level}`}</Label>
-      <Label p={[0, ay + 40]}>Arène</Label>
+      <Label p={at(8.1, 2.7)}>Ranking</Label>
+      <Label p={at(2.6, 8.2)}>Training</Label>
+      <Label p={[0, 158]}>{`Keep lv. ${level}`}</Label>
+      <Label p={[0, ay + 40]}>Arena</Label>
     </svg>
   );
 };
